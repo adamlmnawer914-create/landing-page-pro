@@ -4,33 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ECOM SPEED PRO | تصميم صفحات هبوط تجارية احترافية</title>
-  <meta name="description" content="مع منصة ECOM SPEED PRO اصنع صفحة هبوط تجارية احترافية لنشاطك التجاري. تصميم Minimalist فاخر متجاوب بالكامل بباقة BUSINESS الشاملة." />
+  <meta name="description" content="مع منصة ECOM SPEED PRO اصنع صفحة هبوط تجارية احترافية لنشاطك التجاري. هوية عصرية فاخرة متجاوبة بالكامل بباقة BUSINESS الشاملة." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/main.css?v=3" />
+  <link rel="stylesheet" href="/css/main.css?v=4" />
 </head>
 <body>
-  <!-- Subtle Minimalist Mint & White Ambient Canvas -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-glow glow-mint"></div>
-    <div class="ambient-glow glow-gold"></div>
-  </div>
-
-  <!-- HEADER -->
+  <!-- HEADER (Luxury Ivory Bar with Champagne Accent, Official Logo & Red Primary CTA) -->
   <header class="site-header" id="site-header">
+    <div class="header-champagne-strip" aria-hidden="true"></div>
     <div class="container header-inner">
       <a href="#hero" class="brand-logo" aria-label="ECOM SPEED PRO">
         <img
-          src="/assets/images/logo-ecom-speed-pro.webp"
-          alt="شعار ECOM SPEED PRO"
+          src="/assets/images/logo-ecom-speed-pro.webp?v=4"
+          alt="شعار ECOM SPEED PRO الرسمي"
           class="brand-logo-img"
-          width="54"
-          height="54"
+          width="60"
+          height="60"
         />
         <span class="brand-text">
-          <strong>ECOM</strong>
-          <small>SPEED PRO</small>
+          <strong>ECOM SPEED PRO</strong>
+          <small>تصميم صفحات الهبوط الاحترافية</small>
         </span>
       </a>
 
@@ -47,9 +42,11 @@
         <button type="button" class="btn btn-outline-forest btn-sm header-track-btn" id="header-track-btn">
           <span>تتبع طلبك</span>
         </button>
-        <a href="#order" class="btn btn-forest btn-sm header-cta js-scroll-order">
+        <a href="#order" class="btn btn-red btn-sm header-cta js-scroll-order">
           <span>اطلب صفحتك الآن</span>
-          <span class="btn-champagne-dot" aria-hidden="true"></span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
         </a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -67,29 +64,33 @@
         <a href="#faq" class="mobile-nav-link">الأسئلة الشائعة</a>
         <a href="#footer" class="mobile-nav-link">تواصل معنا</a>
         <button type="button" class="btn btn-outline-forest mobile-cta" id="mobile-track-btn">تتبع طلبك / رفع الإيصال</button>
-        <a href="#order" class="btn btn-forest mobile-cta js-scroll-order">اطلب صفحتك الآن</a>
+        <a href="#order" class="btn btn-red mobile-cta js-scroll-order">اطلب صفحتك الآن</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- 1. HERO SECTION (Minimalist Mint-Green Explainer Aesthetic) -->
+    <!-- 1. HERO SECTION (Rich Forest Green Stage + Commercial Photo + Mint Explainer Strip) -->
     <section class="hero-section" id="hero">
-      <!-- Subtle Explainer Motion Graphics Vector Lines -->
+      <!-- Subtle Explainer Motion Graphics Vector Background -->
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
       <svg class="hero-geo geo-right" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-        <path d="M60 12L104 36V84L60 108L16 84V36L60 12Z" stroke="#123C32" stroke-opacity="0.14" stroke-width="1.6"/>
-        <path d="M60 12V60M60 60L104 36M60 60L16 36" stroke="#C7A568" stroke-opacity="0.28" stroke-width="1.4"/>
+        <path d="M60 12L104 36V84L60 108L16 84V36L60 12Z" stroke="#D4F1E4" stroke-opacity="0.22" stroke-width="1.6"/>
+        <path d="M60 12V60M60 60L104 36M60 60L16 36" stroke="#C7A568" stroke-opacity="0.35" stroke-width="1.4"/>
       </svg>
-      <svg class="hero-geo geo-left" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <circle cx="50" cy="50" r="36" stroke="#123C32" stroke-opacity="0.1" stroke-width="1.4" stroke-dasharray="5 5"/>
-        <circle cx="50" cy="50" r="18" stroke="#C7A568" stroke-opacity="0.32" stroke-width="1.4"/>
+      <svg class="hero-geo geo-left" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+        <circle cx="55" cy="55" r="42" stroke="#D4F1E4" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="5 6"/>
+        <circle cx="55" cy="55" r="22" stroke="#C7A568" stroke-opacity="0.4" stroke-width="1.5"/>
       </svg>
 
-      <div class="container hero-centered-wrap">
-        <div class="hero-top-copy">
-          <div class="status-pill-badge">
-            <span class="pulse-dot"></span>
-            <span id="hero-badge">حول فكرتك إلى متجر إلكتروني احترافي</span>
+      <div class="container hero-grid">
+        <div class="hero-copy-col">
+          <div class="hero-badge-row">
+            <span class="status-pill-mint">
+              <span class="pulse-dot-red"></span>
+              <span id="hero-badge">حول فكرتك إلى متجر إلكتروني احترافي</span>
+            </span>
+            <span class="champagne-tag">باقة BUSINESS</span>
           </div>
 
           <h1 class="hero-title">
@@ -102,95 +103,134 @@
           </p>
 
           <div class="hero-cta-row">
-            <a href="#order" class="btn btn-forest btn-lg js-scroll-order">
+            <a href="#order" class="btn btn-red btn-lg js-scroll-order">
               <span id="hero-cta-text">اطلب صفحتك الآن</span>
               <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
               </svg>
             </a>
-            <a href="#video-explainer" class="btn btn-outline-forest btn-lg">
-              <svg class="btn-icon red-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a href="#video-explainer" class="btn btn-mint-outline btn-lg">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z"/>
               </svg>
               <span>شاهد كيف يعمل الموقع</span>
             </a>
           </div>
-        </div>
 
-        <!-- Minimalist Mint Showcase Grid: Hero Visual + 3 Explainer Motion Cards -->
-        <div class="hero-showcase-grid">
-          <div class="hero-visual-card">
-            <div class="hero-visual-inner">
-              <img
-                src="/assets/images/hero-devices.webp"
-                alt="حاسوب محمول وهاتف ذكي وسماعات احترافية تعرض صفحة هبوط من ECOM SPEED PRO"
-                width="1344"
-                height="756"
-                fetchpriority="high"
-              />
+          <!-- Compact Explainer Stats Bar -->
+          <div class="hero-metrics-strip">
+            <div class="metric-item">
+              <strong dir="ltr">950 DH</strong>
+              <span>سعر الباقة الشاملة</span>
             </div>
-            <div class="hero-visual-footer">
-              <div class="vh-chip">
-                <span class="vh-dot"></span>
-                <span>متجاوب 100% مع الهاتف والحاسوب</span>
-              </div>
-              <div class="vh-chip">
-                <span class="vh-dot gold"></span>
-                <span>باقة BUSINESS الكاملة بـ <strong>950 درهم</strong></span>
-              </div>
+            <div class="metric-sep" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>تجاوب مع الجوال</span>
+            </div>
+            <div class="metric-sep" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>WhatsApp</strong>
+              <span>ربط مباشر للطلبات</span>
             </div>
           </div>
+        </div>
 
-          <div class="hero-pillars-col">
-            <article class="pillar-card">
-              <div class="pillar-top">
-                <div class="pillar-icon-box" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.4 5.2L20 9l-4 4 1 5.6L12 16l-5 2.6 1-5.6-4-4 5.6-.8L12 3z"/></svg>
-                </div>
-                <span class="step-tag">الميزة 01</span>
+        <div class="hero-visual-col">
+          <div class="hero-visual-frame">
+            <img
+              src="/assets/images/hero-devices.webp?v=4"
+              alt="حاسوب محمول وهاتف ذكي وسماعات فاخرة تعرض صفحة هبوط احترافية من ECOM SPEED PRO"
+              width="1500"
+              height="844"
+              fetchpriority="high"
+            />
+            <div class="hero-floating-card top-card">
+              <span class="hf-dot red"></span>
+              <div>
+                <strong>تصميم عالي التحويل</strong>
+                <small>مخصص لرفع مبيعات متجرك</small>
               </div>
-              <h3>تصميم مخصص بمستوى الشركات</h3>
-              <p>مساحات منظمة وتنسيق بصري يبرز منتجك ويبني ثقة المشتري من اللحظة الأولى.</p>
-            </article>
-
-            <article class="pillar-card">
-              <div class="pillar-top">
-                <div class="pillar-icon-box" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-                </div>
-                <span class="step-tag">الميزة 02</span>
+            </div>
+            <div class="hero-floating-card bottom-card">
+              <span class="hf-dot gold"></span>
+              <div>
+                <strong>نموذج طلب ذكي + شعارك</strong>
+                <small>تسليم احترافي سريع</small>
               </div>
-              <h3>سرعة فائقة وتجربة هاتف مثالية</h3>
-              <p>أداء خفيف وصور محسنة تفتح فوراً على الهاتف لتقليل مغادرة الزبائن.</p>
-            </article>
-
-            <article class="pillar-card">
-              <div class="pillar-top">
-                <div class="pillar-icon-box" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                </div>
-                <span class="step-tag">الميزة 03</span>
-              </div>
-              <h3>استقبال طلبات فوري عبر WhatsApp</h3>
-              <p>نموذج طلب ذكي ومرتبط برقم متجرك لتستلم طلبات زبائنك واضحة ومنظمة.</p>
-            </article>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. INTRO VIDEO EXPLAINER SECTION (9:16 IN SMARTPHONE FRAME) -->
+    <!-- EXPLAINER MOTION PILLARS BAND (Mint-Green Surface Anchoring Hero) -->
+    <section class="pillars-band">
+      <div class="container">
+        <div class="pillars-grid">
+          <article class="pillar-card" data-reveal>
+            <div class="pillar-head">
+              <div class="pillar-motion-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <rect x="4" y="6" width="32" height="24" rx="5" stroke="#123C32" stroke-width="2.2"/>
+                  <path d="M10 14H22M10 20H18" stroke="#C7A568" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="29" cy="19" r="3.5" fill="#D94A4A"/>
+                </svg>
+              </div>
+              <span class="pillar-num">01</span>
+            </div>
+            <h3>هيكلة بصرية مقنعة للمشتري</h3>
+            <p>ترتيب احترافي للأقسام والصور والسعر يزيل تردد الزائر ويحفزه على إتمام الطلب فوراً.</p>
+            <div class="pillar-motion-bar"><span style="width:78%"></span></div>
+          </article>
+
+          <article class="pillar-card" data-reveal data-delay="90">
+            <div class="pillar-head">
+              <div class="pillar-motion-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <rect x="11" y="4" width="18" height="32" rx="4" stroke="#123C32" stroke-width="2.2"/>
+                  <path d="M17 9H23" stroke="#C7A568" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M16 20L19 23L25 16" stroke="#D94A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="pillar-num">02</span>
+            </div>
+            <h3>أداء سريع وتوافق كامل مع الهاتف</h3>
+            <p>تجربة تصفح خفيفة وسلسة مخصصة لزوار الإعلانات من الهاتف والتابلت والحاسوب.</p>
+            <div class="pillar-motion-bar"><span style="width:92%"></span></div>
+          </article>
+
+          <article class="pillar-card" data-reveal data-delay="180">
+            <div class="pillar-head">
+              <div class="pillar-motion-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <path d="M6 30L14 21L21 25L33 11" stroke="#123C32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M26 11H33V18" stroke="#C7A568" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="14" cy="21" r="3" fill="#D94A4A"/>
+                </svg>
+              </div>
+              <span class="pillar-num">03</span>
+            </div>
+            <h3>استلام طلبات زبائنك مباشرة</h3>
+            <p>نموذج طلب متكامل مرتبط برقم WhatsApp لمتجرك مع متابعة ودعم فني مستمر.</p>
+            <div class="pillar-motion-bar"><span style="width:86%"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTRO VIDEO EXPLAINER SECTION (9:16 IN SMARTPHONE FRAME - MINT-GREEN STAGE) -->
     <section class="video-section" id="video-explainer">
       <div class="container">
-        <div class="luxury-white-panel video-panel-grid" data-reveal>
+        <div class="ivory-elevated-card video-panel-grid" data-reveal>
           <div class="video-copy">
-            <div class="status-pill-badge">
-              <span class="pulse-dot"></span>
-              <span>فيديو توضيحي قصير</span>
+            <div class="section-eyebrow-row">
+              <span class="eyebrow-badge">فيديو توضيحي قصير</span>
+              <span class="eyebrow-red-tag">9:16</span>
             </div>
 
             <div class="section-heading-inline">
-              <span class="forest-play-badge" aria-hidden="true">
+              <span class="red-play-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span>
               <h2 id="video-title">شاهد كيف يعمل الموقع ؟</h2>
@@ -208,8 +248,8 @@
             </ul>
 
             <div class="video-cta-hint">
-              <a href="#order" class="btn btn-forest btn-sm js-scroll-order">ابدأ طلب صفحتك الآن</a>
-              <span class="hint-note">اضغط زر التشغيل داخل الهاتف للمشاهدة (9:16)</span>
+              <a href="#order" class="btn btn-red btn-sm js-scroll-order">اطلب صفحتك الآن</a>
+              <span class="hint-note">اضغط على زر التشغيل داخل إطار الهاتف لمشاهدة الشرح</span>
             </div>
           </div>
 
@@ -224,9 +264,9 @@
                   id="explainer-video"
                   playsinline
                   preload="metadata"
-                  poster="/assets/images/video-poster.webp"
+                  poster="/assets/images/video-poster.webp?v=4"
                 >
-                  <source id="explainer-video-source" src="/assets/video/explainer-default.mp4" type="video/mp4" />
+                  <source id="explainer-video-source" src="/assets/video/explainer-default.mp4?v=4" type="video/mp4" />
                   متصفحك لا يدعم تشغيل الفيديو.
                 </video>
 
@@ -261,15 +301,12 @@
       </div>
     </section>
 
-    <!-- 3. BUSINESS PACKAGE FEATURES SECTION (Integrates Custom Explainer Brand Graphic) -->
+    <!-- 3. BUSINESS PACKAGE FEATURES SECTION (5 Exact Features + Custom 3D Luxury BUSINESS Image Integrated) -->
     <section class="features-section" id="features">
       <div class="container">
-        <div class="luxury-white-panel features-panel" data-reveal>
+        <div class="features-shell" data-reveal>
           <div class="section-center-head">
-            <div class="status-pill-badge">
-              <span class="pulse-dot"></span>
-              <span>الباقة الاحترافية المتكاملة</span>
-            </div>
+            <span class="eyebrow-badge">الباقة الاحترافية المتكاملة</span>
             <h2>مميزات باقة BUSINESS</h2>
           </div>
 
@@ -304,68 +341,24 @@
               </div>
             </div>
 
-            <!-- Custom Minimalist Mint-Green Explainer Visual Integrating Official Logo + BUSINESS Package -->
+            <!-- Custom 3D Luxury BUSINESS Image + Integrated ECOM SPEED PRO Badge -->
             <div class="features-visual-col">
-              <div class="business-explainer-graphic" aria-label="رسم توضيحي لباقة BUSINESS من ECOM SPEED PRO">
-                <div class="bex-grid-bg" aria-hidden="true"></div>
-
-                <div class="bex-header">
-                  <div class="bex-brand-badge">
-                    <img src="/assets/images/logo-ecom-speed-pro.webp" alt="ECOM SPEED PRO" width="44" height="44" />
-                    <div>
-                      <strong>ECOM SPEED PRO</strong>
-                      <small>باقة BUSINESS الرسمية</small>
-                    </div>
-                  </div>
-                  <span class="bex-package-pill">BUSINESS</span>
-                </div>
-
-                <!-- Explainer Motion Graphics Chart & Conversion Flow -->
-                <div class="bex-canvas">
-                  <svg class="bex-chart-svg" viewBox="0 0 380 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <!-- Subtle guide grid -->
-                    <line x1="20" y1="45" x2="360" y2="45" stroke="#123C32" stroke-opacity="0.08" stroke-dasharray="4 4"/>
-                    <line x1="20" y1="90" x2="360" y2="90" stroke="#123C32" stroke-opacity="0.08" stroke-dasharray="4 4"/>
-                    <line x1="20" y1="135" x2="360" y2="135" stroke="#123C32" stroke-opacity="0.08" stroke-dasharray="4 4"/>
-
-                    <!-- Mint bars -->
-                    <rect x="42" y="106" width="32" height="44" rx="8" fill="#D4F1E4"/>
-                    <rect x="104" y="88" width="32" height="62" rx="8" fill="#B5E5CF"/>
-                    <rect x="166" y="66" width="32" height="84" rx="8" fill="#8CD6B6"/>
-                    <rect x="228" y="44" width="32" height="106" rx="8" fill="#123C32" fill-opacity="0.82"/>
-                    <rect x="290" y="22" width="32" height="128" rx="8" fill="#123C32"/>
-
-                    <!-- Champagne Gold growth curve -->
-                    <path class="bex-motion-line" d="M58 100 C 110 86, 155 72, 182 60 C 218 45, 258 34, 306 18" stroke="#C7A568" stroke-width="3.2" stroke-linecap="round"/>
-                    <circle cx="58" cy="100" r="5" fill="#FFFFFF" stroke="#C7A568" stroke-width="2.5"/>
-                    <circle cx="182" cy="60" r="5" fill="#FFFFFF" stroke="#C7A568" stroke-width="2.5"/>
-                    <circle cx="306" cy="18" r="6" fill="#C7A568" stroke="#FFFFFF" stroke-width="2.5"/>
-                  </svg>
-
-                  <div class="bex-floating-metric top-metric">
-                    <span class="bex-metric-dot green"></span>
-                    <div>
-                      <strong>نمو التحويلات</strong>
-                      <small>هيكل تسويقي متكامل</small>
-                    </div>
-                  </div>
-
-                  <div class="bex-floating-metric bottom-metric">
-                    <span class="bex-metric-dot red"></span>
-                    <div>
-                      <strong>طلب فوري عبر WhatsApp</strong>
-                      <small>تجربة شراء سلسة</small>
-                    </div>
+              <div class="business-3d-frame">
+                <img
+                  src="/assets/images/business-crown.webp?v=4"
+                  alt="تصميم ثلاثي الأبعاد فاخر لباقة BUSINESS من ECOM SPEED PRO"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                />
+                <div class="b3d-brand-overlay">
+                  <img src="/assets/images/logo-ecom-speed-pro.webp?v=4" alt="ECOM SPEED PRO" width="38" height="38" />
+                  <div>
+                    <strong>ECOM SPEED PRO</strong>
+                    <small>الباقة الرسمية BUSINESS</small>
                   </div>
                 </div>
-
-                <div class="bex-footer-steps">
-                  <div class="bex-step"><span>01</span> تصميم مخصص</div>
-                  <div class="bex-connector"></div>
-                  <div class="bex-step"><span>02</span> عرض مقنع</div>
-                  <div class="bex-connector"></div>
-                  <div class="bex-step"><span>03</span> طلبات مباشرة</div>
-                </div>
+                <span class="b3d-red-seal">نتائج حقيقية</span>
               </div>
             </div>
           </div>
@@ -373,19 +366,16 @@
       </div>
     </section>
 
-    <!-- 4. PORTFOLIO SHOWCASE SECTION -->
+    <!-- 4. PORTFOLIO SHOWCASE SECTION (Real Commercial Photos on Rich Mint-Green Band) -->
     <section class="portfolio-section" id="portfolio">
       <div class="container">
         <div class="section-center-head" data-reveal>
-          <div class="status-pill-badge">
-            <span class="pulse-dot"></span>
-            <span>نماذج واقعية لمختلف المجالات</span>
-          </div>
+          <span class="eyebrow-badge white-badge">نماذج واقعية لمختلف المجالات</span>
           <h2>أعمالنا السابقة</h2>
           <p class="section-sub">استعرض نماذج صفحات الهبوط المصممة بصور فوتوغرافية احترافية — اضغط على أي نموذج لمشاهدته بالحجم الكامل</p>
         </div>
 
-        <div class="portfolio-carousel-wrap" data-reveal data-delay="120">
+        <div class="portfolio-carousel-wrap" data-reveal data-delay="100">
           <button type="button" class="carousel-arrow prev-arrow" id="portfolio-prev" aria-label="السابق">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
           </button>
@@ -408,7 +398,7 @@
     <!-- 5. PRICING + UNIFIED SINGLE-PAGE ORDER & PAYMENT SECTION -->
     <section class="pricing-order-section" id="order">
       <div class="container">
-        <!-- Pricing Highlight Banner (Forest Green & Champagne Gold) -->
+        <!-- Pricing Highlight Banner (Forest Green + Champagne Gold + Luxury Red CTA) -->
         <div class="pricing-hero-card" data-reveal>
           <div class="pricing-details">
             <div class="best-offer-seal" id="package-badge">أفضل عرض</div>
@@ -426,10 +416,10 @@
               <li>✓ دعم فني متميز ومتابعة مستمرة</li>
             </ul>
             <div class="pricing-actions">
-              <a href="#client-order-form" class="btn btn-champagne btn-lg js-focus-form">
+              <a href="#client-order-form" class="btn btn-red btn-lg js-focus-form">
                 <span>اطلب صفحتك الآن</span>
               </a>
-              <button type="button" class="btn btn-outline-mint btn-lg" id="open-track-modal-btn">
+              <button type="button" class="btn btn-champagne-outline btn-lg" id="open-track-modal-btn">
                 <span>تتبع طلب / رفع إثبات التحويل</span>
               </button>
             </div>
@@ -438,7 +428,7 @@
           <div class="pricing-advisor-card">
             <div class="advisor-badge">مسار منظم خطوة بخطوة</div>
             <h3>كل ما تحتاجه في نموذج واحد</h3>
-            <p>أكمل بياناتك في النموذج أدناه ليظهر لك رمز الطلب وتفاصيل التحويل البنكي فوراً في الوقت المناسب دون أي تشتيت.</p>
+            <p>أكمل بياناتك في النموذج أدناه ليظهر لك رمز الطلب وتفاصيل التحويل البنكي فوراً دون أي تعقيد.</p>
             <div class="process-steps-mini">
               <div><span>1</span> أدخل معلوماتك وهوية نشاطك التجاري</div>
               <div><span>2</span> اختر المجال لتتكيف حقول المنتج تلقائياً</div>
@@ -448,12 +438,9 @@
         </div>
 
         <!-- Unified Single-Page Client Order Form -->
-        <div class="luxury-white-panel order-form-wrapper" id="order-form-container" data-reveal data-delay="100">
+        <div class="ivory-elevated-card order-form-wrapper" id="order-form-container" data-reveal data-delay="90">
           <div class="order-form-header">
-            <div class="status-pill-badge">
-              <span class="pulse-dot"></span>
-              <span>نموذج الطلب الموحد</span>
-            </div>
+            <span class="eyebrow-badge">نموذج الطلب الموحد</span>
             <h2>اطلب صفحتك الآن</h2>
             <p>املأ المعلومات التالية في صفحة واحدة بدقة وسنتولى تصميم وإعداد صفحتك بالكامل</p>
           </div>
@@ -478,7 +465,7 @@
                 </div>
               </fieldset>
 
-              <!-- Group 2: NEW Independent Section — Business Identity -->
+              <!-- Group 2: Business Identity -->
               <fieldset class="form-card-group">
                 <legend><span class="step-num">2</span> هوية النشاط التجاري</legend>
                 <div class="fields-row two-col">
@@ -526,7 +513,7 @@
                   </label>
                 </div>
 
-                <!-- Custom Niche Text Input (Only when "مجال آخر" is chosen) -->
+                <!-- Custom Niche Text Input -->
                 <div id="custom-niche-wrap" class="custom-niche-wrap" hidden>
                   <div class="field-group">
                     <label for="customNiche">تحديد مجال النشاط <span class="req">*</span></label>
@@ -538,7 +525,7 @@
                 <div id="smart-niche-fields" class="smart-niche-box" hidden></div>
               </fieldset>
 
-              <!-- Group 4: Product / Service Information (Adapts to Selected Niche) -->
+              <!-- Group 4: Product / Service Information -->
               <fieldset class="form-card-group">
                 <legend><span class="step-num">4</span> معلومات المنتج أو الخدمة</legend>
                 <div class="fields-row two-col">
@@ -610,8 +597,8 @@
                     <div class="color-choice-wrap">
                       <input type="text" id="preferredColors" name="preferredColors" placeholder="مثال: أخضر زمردي ونعناعي، أو أبيض وذهبي" />
                       <div class="color-presets" aria-label="ألوان مقترحة">
-                        <button type="button" class="preset-swatch" data-color="أخضر زمردي ونعناعي مع ذهبي شامبين" style="background:linear-gradient(135deg,#123C32 45%,#D4F1E4 45%,#C7A568 100%)" title="زمردي ونعناعي وذهبي"></button>
-                        <button type="button" class="preset-swatch" data-color="أبيض نقي وذهبي شامبين" style="background:linear-gradient(135deg,#FFFFFF 50%,#C7A568 50%)" title="أبيض وذهبي"></button>
+                        <button type="button" class="preset-swatch" data-color="أخضر غامق ونعناعي مع ذهبي شامبانيا" style="background:linear-gradient(135deg,#123C32 45%,#D4F1E4 45%,#C7A568 100%)" title="أخضر ونعناعي وذهبي"></button>
+                        <button type="button" class="preset-swatch" data-color="أبيض عاجي وذهبي شامبانيا" style="background:linear-gradient(135deg,#FAFBF8 50%,#C7A568 50%)" title="عاجي وذهبي"></button>
                         <button type="button" class="preset-swatch" data-color="فحمي داكن وذهبي" style="background:linear-gradient(135deg,#182521 50%,#C7A568 50%)" title="فحمي وذهبي"></button>
                         <button type="button" class="preset-swatch" data-color="أبيض وأحمر فاخر" style="background:linear-gradient(135deg,#FFFFFF 50%,#D94A4A 50%)" title="أبيض وأحمر فاخر"></button>
                       </div>
@@ -629,8 +616,8 @@
             <div id="order-form-error" class="form-alert error" hidden></div>
 
             <div class="form-submit-footer">
-              <button type="submit" class="btn btn-forest btn-xl" id="submit-order-btn">
-                <svg class="btn-icon champagne-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <button type="submit" class="btn btn-red btn-xl" id="submit-order-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
                 </svg>
                 <span>إرسال الطلب والمتابعة للدفع</span>
@@ -692,7 +679,7 @@
                 </div>
                 <div id="proof-preview-area" class="proof-preview-area" hidden></div>
                 <div id="proof-upload-feedback" class="form-alert" hidden></div>
-                <button type="submit" class="btn btn-forest btn-lg" id="submit-proof-btn">
+                <button type="submit" class="btn btn-red btn-lg" id="submit-proof-btn">
                   <span>إرسال إثبات التحويل للمراجعة</span>
                 </button>
               </form>
@@ -710,15 +697,12 @@
     <section class="testimonials-section" id="testimonials">
       <div class="container">
         <div class="section-center-head" data-reveal>
-          <div class="status-pill-badge">
-            <span class="pulse-dot"></span>
-            <span>تقييمات حقيقية موثقة</span>
-          </div>
+          <span class="eyebrow-badge white-badge">تقييمات حقيقية موثقة</span>
           <h2>آراء عملائنا</h2>
           <p class="section-sub">تقييمات حقيقية وموثقة لعملاء تعاملوا مع وكالة ECOM SPEED PRO</p>
         </div>
 
-        <div id="testimonials-container" class="testimonials-grid" data-reveal data-delay="120">
+        <div id="testimonials-container" class="testimonials-grid" data-reveal data-delay="100">
           <!-- Populated dynamically ONLY from verified real DB reviews -->
         </div>
       </div>
@@ -728,22 +712,19 @@
     <section class="faq-section" id="faq">
       <div class="container">
         <div class="section-center-head" data-reveal>
-          <div class="status-pill-badge">
-            <span class="pulse-dot"></span>
-            <span>إجابات واضحة ومختصرة</span>
-          </div>
+          <span class="eyebrow-badge">إجابات واضحة ومختصرة</span>
           <h2>الأسئلة الشائعة</h2>
           <p class="section-sub">كل ما تحتاج معرفته حول خدمة تصميم صفحات الهبوط، الدفع، ومدة التسليم</p>
         </div>
 
-        <div class="faq-accordion" id="faq-list" data-reveal data-delay="120">
+        <div class="faq-accordion" id="faq-list" data-reveal data-delay="100">
           <!-- Populated dynamically from DB settings -->
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 8. FOOTER (Includes Official ECOM SPEED PRO Logo) -->
+  <!-- 8. FOOTER -->
   <footer class="site-footer" id="footer">
     <div class="container footer-grid">
       <div class="footer-brand-col">
@@ -824,7 +805,7 @@
             </div>
             <ul id="modal-lp-features" class="sim-features"></ul>
           </div>
-          <button type="button" class="btn btn-forest btn-lg modal-order-btn" id="modal-order-similar-btn">
+          <button type="button" class="btn btn-red btn-lg modal-order-btn" id="modal-order-similar-btn">
             اطلب صفحة مشابهة لهذا النشاط (950 درهم)
           </button>
         </div>
@@ -848,12 +829,12 @@
           <input type="tel" id="trackWhatsapp" required dir="ltr" placeholder="+212 6XX XXX XXX" />
         </div>
         <div id="track-error" class="form-alert error" hidden></div>
-        <button type="submit" class="btn btn-forest">تحقق من الطلب</button>
+        <button type="submit" class="btn btn-red">تحقق من الطلب</button>
       </form>
       <div id="track-result" class="track-result-box" hidden></div>
     </div>
   </div>
 
-  <script src="/js/main.js?v=3" defer></script>
+  <script src="/js/main.js?v=4" defer></script>
 </body>
 </html>

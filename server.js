@@ -55,7 +55,7 @@ app.use(
     maxAge: 0,
     setHeaders: (res, filePath) => {
       if (filePath.endsWith('.webp') || filePath.endsWith('.mp4') || filePath.endsWith('.webm')) {
-        res.setHeader('Cache-Control', 'public, max-age=604800');
+        res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
       } else {
         res.setHeader('Cache-Control', 'no-cache');
       }

@@ -164,8 +164,8 @@ function seedDefaults() {
       'ما المعلومات المطلوبة؟ بيانات منتجك وصوره وإعدادات متجرك',
       'كيف تحصل على صفحتك؟ بعد تأكيد التحويل يبدأ التنفيذ والتسليم سريعاً',
     ]),
-    video_url: '/assets/video/explainer-default.mp4',
-    video_poster_url: '/assets/images/video-poster.webp',
+    video_url: '/assets/video/explainer-default.mp4?v=4',
+    video_poster_url: '/assets/images/video-poster.webp?v=4',
 
     package_name: 'BUSINESS',
     package_price_mad: '950',
