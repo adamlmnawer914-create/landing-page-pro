@@ -7,3 +7,6 @@ public/assets/uploads/
 *.db
 *.db-wal
 *.db-shm
+
+.vercel
+.env*
