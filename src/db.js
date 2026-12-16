@@ -1,0 +1,351 @@
+const { DatabaseSync } = require('node:sqlite');
+const config = require('./config');
+const { hashPassword } = require('./security');
+
+const db = new DatabaseSync(config.DB_PATH);
+db.exec('PRAGMA journal_mode = WAL;');
+db.exec('PRAGMA foreign_keys = ON;');
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS admin_users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS site_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS portfolio_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug TEXT NOT NULL UNIQUE,
+    category_key TEXT NOT NULL,
+    title TEXT NOT NULL,
+    subtitle TEXT NOT NULL DEFAULT '',
+    description TEXT NOT NULL DEFAULT '',
+    image_url TEXT NOT NULL,
+    preview_headline TEXT NOT NULL DEFAULT '',
+    preview_subheadline TEXT NOT NULL DEFAULT '',
+    preview_price TEXT NOT NULL DEFAULT '',
+    preview_old_price TEXT NOT NULL DEFAULT '',
+    preview_features_json TEXT NOT NULL DEFAULT '[]',
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    is_active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS testimonials (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_name TEXT NOT NULL,
+    client_role TEXT NOT NULL DEFAULT '',
+    rating INTEGER NOT NULL DEFAULT 5 CHECK (rating BETWEEN 1 AND 5),
+    quote TEXT NOT NULL,
+    avatar_url TEXT NOT NULL DEFAULT '',
+    is_published INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS orders (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_code TEXT NOT NULL UNIQUE,
+    idempotency_key TEXT UNIQUE,
+    status TEXT NOT NULL DEFAULT 'NEW' CHECK (status IN ('NEW','PAYMENT_REVIEW','PAID','IN_PROGRESS','COMPLETED')),
+    full_name TEXT NOT NULL,
+    whatsapp TEXT NOT NULL,
+    business_name TEXT NOT NULL,
+    niche TEXT NOT NULL,
+    niche_details_json TEXT NOT NULL DEFAULT '{}',
+    product_name TEXT NOT NULL,
+    product_description TEXT NOT NULL,
+    original_price TEXT NOT NULL DEFAULT '',
+    offer_price TEXT NOT NULL,
+    store_whatsapp TEXT NOT NULL,
+    customer_payment_method TEXT NOT NULL,
+    delivery_info TEXT NOT NULL,
+    preferred_colors TEXT NOT NULL DEFAULT '',
+    notes TEXT NOT NULL DEFAULT '',
+    agency_fee_mad INTEGER NOT NULL DEFAULT 950,
+    admin_notes TEXT NOT NULL DEFAULT '',
+    is_read INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS order_files (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+    file_kind TEXT NOT NULL CHECK (file_kind IN ('PRODUCT_IMAGE','BUSINESS_LOGO','PAYMENT_PROOF')),
+    stored_filename TEXT NOT NULL,
+    original_name TEXT NOT NULL,
+    mime_type TEXT NOT NULL,
+    size_bytes INTEGER NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS admin_notifications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER REFERENCES orders(id) ON DELETE CASCADE,
+    type TEXT NOT NULL,
+    title TEXT NOT NULL,
+    message TEXT NOT NULL,
+    is_read INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+`);
+
+function runMigrations() {
+  const orderCols = db.prepare('PRAGMA table_info(orders)').all();
+  if (!orderCols.some((c) => c.name === 'custom_niche')) {
+    db.exec("ALTER TABLE orders ADD COLUMN custom_niche TEXT NOT NULL DEFAULT ''");
+  }
+
+  const fileSchema = db
+    .prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'order_files'")
+    .get();
+  if (fileSchema && fileSchema.sql && !fileSchema.sql.includes('BUSINESS_LOGO')) {
+    db.exec('PRAGMA foreign_keys = OFF;');
+    db.exec('BEGIN;');
+    try {
+      db.exec(`
+        CREATE TABLE order_files_new (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+          file_kind TEXT NOT NULL CHECK (file_kind IN ('PRODUCT_IMAGE','BUSINESS_LOGO','PAYMENT_PROOF')),
+          stored_filename TEXT NOT NULL,
+          original_name TEXT NOT NULL,
+          mime_type TEXT NOT NULL,
+          size_bytes INTEGER NOT NULL,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+        INSERT INTO order_files_new (id, order_id, file_kind, stored_filename, original_name, mime_type, size_bytes, created_at)
+        SELECT id, order_id, file_kind, stored_filename, original_name, mime_type, size_bytes, created_at FROM order_files;
+        DROP TABLE order_files;
+        ALTER TABLE order_files_new RENAME TO order_files;
+      `);
+      db.exec('COMMIT;');
+    } catch (err) {
+      db.exec('ROLLBACK;');
+      throw err;
+    } finally {
+      db.exec('PRAGMA foreign_keys = ON;');
+    }
+  }
+}
+
+runMigrations();
+
+function seedDefaults() {
+  const existingAdmin = db.prepare('SELECT id FROM admin_users LIMIT 1').get();
+  if (!existingAdmin) {
+    db.prepare('INSERT INTO admin_users (username, password_hash) VALUES (?, ?)').run(
+      config.DEFAULT_ADMIN_USERNAME,
+      hashPassword(config.DEFAULT_ADMIN_PASSWORD)
+    );
+  }
+
+  const defaultSettings = {
+    hero_badge: 'حول فكرتك إلى متجر إلكتروني احترافي',
+    hero_brand: 'مع منصة ECOM SPEED PRO',
+    hero_title: 'اصنع صفحة هبوط تجارية احترافية لنشاطك التجاري.',
+    hero_subtitle: 'أداة قوية وسهلة الاستخدام لإنشاء صفحة هبوط مميزة تجذب العملاء وتزيد مبيعاتك.',
+    hero_cta: 'اطلب صفحتك الآن',
+
+    video_title: 'شاهد كيف يعمل الموقع ؟',
+    video_description: 'فيديو توضيحي بسيط يشرح لك ما هي خدمة ECOM SPEED PRO، وكيف تطلب صفحتك، وما المعلومات المطلوبة، وكيف تستلم صفحتك جاهزة للعمل.',
+    video_bullets_json: JSON.stringify([
+      'ما هي خدمة ECOM SPEED PRO؟ تصميم صفحات هبوط عالية التحويل',
+      'كيف تطلب صفحتك؟ عبر نموذج الطلب الموحد في صفحة واحدة',
+      'ما المعلومات المطلوبة؟ بيانات منتجك وصوره وإعدادات متجرك',
+      'كيف تحصل على صفحتك؟ بعد تأكيد التحويل يبدأ التنفيذ والتسليم سريعاً',
+    ]),
+    video_url: '/assets/video/explainer-default.mp4',
+    video_poster_url: '/assets/images/video-poster.webp',
+
+    package_name: 'BUSINESS',
+    package_price_mad: '950',
+    package_badge: 'أفضل عرض',
+    package_banner_text: 'التصميم احترافي، دعم فني مستمر ومتابعة حقيقية لنتائج موقعك',
+
+    bank_name: 'التجاري وفا بنك (Attijariwafa Bank)',
+    bank_holder: 'ECOM SPEED PRO AGENCY',
+    bank_rib: '007 780 0001234567890123 45',
+    bank_instructions: 'يرجى إجراء التحويل البنكي بمبلغ 950 درهماً مغربياً مع كتابة رقم الطلب في خانة المرجع، ثم رفع صورة إثبات التحويل أدناه. لا يبدأ التطوير حتى يتم التحقق من وصول المبلغ فعلياً.',
+
+    agency_whatsapp: '+212 7 62 35 74 91',
+    facebook_url: 'https://www.facebook.com/profile.php?id=61595388710709',
+    youtube_url: 'https://youtube.com/@ecomspeedpro?si=lr1kr3vreKdrFlbC',
+    instagram_url: 'https://www.instagram.com/ecom_speed_pro?jplx=ZXprcWN6dzR0OGQy',
+    working_hours: 'من 9 صباحاً إلى 9 مساءً',
+    footer_tagline: 'معاً نحو نجاح أكبر',
+
+    faqs_json: JSON.stringify([
+      {
+        q: 'ما هي مدة إنجاز وتسليم صفحة الهبوط؟',
+        a: 'يبدأ فريقنا في التصميم والتطوير فور التحقق من إثبات التحويل البنكي، ويتم تسليم صفحتك الاحترافية جاهزة بالكامل خلال 48 إلى 72 ساعة عمل.',
+      },
+      {
+        q: 'هل السعر 950 درهماً يشمل التصميم المتجاوب مع الهاتف؟',
+        a: 'نعم، السعر الرسمي لباقة BUSINESS هو 950 درهماً مغربياً ويشمل تصميماً مخصصاً واحترافياً متجاوباً بالكامل مع الهاتف والتابلت والحاسوب.',
+      },
+      {
+        q: 'ما الفرق بين الدفع لخدمة الوكالة وطريقة الدفع لزبائني؟',
+        a: 'دفع 950 درهماً عبر التحويل البنكي هو مقابل خدمة الوكالة لتصميم وتجهيز صفحتك. أما طريقة الدفع التي تحددها في نموذج الطلب (مثل الدفع عند الاستلام) فهي الطريقة التي سيستخدمها زبائنك عند الشراء من صفحة الهبوط الخاصة بك.',
+      },
+      {
+        q: 'كيف أستقبل طلبات الزبائن بعد إطلاق الصفحة؟',
+        a: 'نربط نموذج الطلب المتكامل في صفحتك مباشرة برقم WhatsApp الخاص بنشاطك التجاري لتصلك بيانات كل زبون وطلباته فورياً ومنظمة.',
+      },
+      {
+        q: 'هل يمكنني تعديل تفاصيل المنتج أو الصور لاحقاً؟',
+        a: 'نعم، نقدم دعماً فنياً مستمراً ومتابعة حقيقية لنتائج موقعك لمساعدتك في أي تعديلات أو تحسينات تحتاجها.',
+      },
+    ]),
+  };
+
+  const insertSetting = db.prepare('INSERT OR IGNORE INTO site_settings (key, value) VALUES (?, ?)');
+  for (const [k, v] of Object.entries(defaultSettings)) {
+    insertSetting.run(k, v);
+  }
+
+  const portfolioCount = db.prepare('SELECT COUNT(*) AS cnt FROM portfolio_items').get().cnt;
+  if (portfolioCount === 0) {
+    const defaultPortfolio = [
+      {
+        slug: 'electronics-landing',
+        category_key: 'electronics',
+        title: 'صفحة الإلكترونيات',
+        subtitle: 'متجر سماعات وإكسسوارات تقنية فاخرة',
+        description: 'صفحة هبوط احترافية مصممة لمنتجات التكنولوجيا والإلكترونيات مع إبراز المواصفات الفنية وعرض السعر التنافسي ونموذج طلب فوري.',
+        image_url: '/assets/images/portfolio-electronics.webp',
+        preview_headline: 'اكتشف تجربة صوت استثنائية بدقة نقية',
+        preview_subheadline: 'سماعات لاسلكية بتقنية عزل الضوضاء وبطارية تدوم 40 ساعة متواصلة.',
+        preview_price: '349 درهم',
+        preview_old_price: '599 درهم',
+        preview_features_json: JSON.stringify([
+          'عزل ضوضاء ذكي متعدد المستويات',
+          'شحن سريع USB-C وتوصيل مجاني لجميع المدن',
+          'ضمان استبدال لمدة سنة كاملة',
+        ]),
+        sort_order: 1,
+      },
+      {
+        slug: 'kitchenware-landing',
+        category_key: 'kitchenware',
+        title: 'صفحة الأواني المنزلية',
+        subtitle: 'طقم أواني طهي فاخر مقاوم للالتصاق',
+        description: 'نموذج صفحة هبوط مخصص للأواني المنزلية يركز على جودة الخامات والصور الواقعية وتجربة الطلب السلسة لربات البيوت.',
+        image_url: '/assets/images/portfolio-kitchenware.webp',
+        preview_headline: 'طقم الطهي الملكي الفاخر من الستانلس ستيل',
+        preview_subheadline: 'توزيع حراري مثالي وتصميم أنيق يضفي فخامة على مطبخك مع طلاء صحي آمن.',
+        preview_price: '690 درهم',
+        preview_old_price: '980 درهم',
+        preview_features_json: JSON.stringify([
+          'طقم متكامل من 12 قطعة بمقابض ذهبية عازلة للحرارة',
+          'متوافق مع جميع أنواع المواقد والغسالات',
+          'الدفع عند الاستلام بعد فحص المنتج',
+        ]),
+        sort_order: 2,
+      },
+      {
+        slug: 'cars-landing',
+        category_key: 'cars',
+        title: 'صفحة السيارات',
+        subtitle: 'عرض سيارات وإكسسوارات السيارات الفاخرة',
+        description: 'تصميم ديناميكي عالي الهيبة لمعارض السيارات ومنتجات العناية بالمركبات مع حجز موعد المعاينة أو الطلب المباشر.',
+        image_url: '/assets/images/portfolio-cars.webp',
+        preview_headline: 'أداء استثنائي وتصميم رياضي فاخر',
+        preview_subheadline: 'احجز تجربتك الآن أو اطلب باقة العناية الكاملة لسيارتك بضمان الجودة.',
+        preview_price: '450 درهم',
+        preview_old_price: '650 درهم',
+        preview_features_json: JSON.stringify([
+          'تجهيز احترافي وفحص شامل بأحدث التقنيات',
+          'تغطية وحماية متكاملة تدوم طويلاً',
+          'استشارة مجانية عبر WhatsApp',
+        ]),
+        sort_order: 3,
+      },
+      {
+        slug: 'furniture-landing',
+        category_key: 'furniture',
+        title: 'صفحة الأثاث',
+        subtitle: 'تصاميم أثاث عصري وديكور منزلي راقٍ',
+        description: 'صفحة عرض فاخرة لقطع الأثاث والديكور مع إبراز المقاسات، الخامات، وخيارات الألوان والتوصيل والتركيب.',
+        image_url: '/assets/images/portfolio-furniture.webp',
+        preview_headline: 'أناقة الديكور الحديث في منزلك',
+        preview_subheadline: 'أرائك وطاولات مصنوعة من أجود أنواع الخشب والقماش الفاخر بلمسات عصرية.',
+        preview_price: '2,490 درهم',
+        preview_old_price: '3,200 درهم',
+        preview_features_json: JSON.stringify([
+          'خشب زان متين مع قماش مقاوم للبقع',
+          'توصيل وتركيب احترافي حتى باب المنزل',
+          'متوفر بعدة مقاسات وألوان حسب الطلب',
+        ]),
+        sort_order: 4,
+      },
+      {
+        slug: 'fashion-landing',
+        category_key: 'fashion',
+        title: 'صفحة الأزياء والملابس',
+        subtitle: 'تشكيلة ملابس عصرية ومنتجات موضة راقية',
+        description: 'صفحة هبوط جذابة لمتاجر الملابس والأزياء مع اختيار المقاسات والألوان بسهولة وإرسال الطلب مباشرة للواتساب.',
+        image_url: '/assets/images/portfolio-fashion.webp',
+        preview_headline: 'إطلالة فاخرة بتفاصيل عصرية متقنة',
+        preview_subheadline: 'تشكيلة الموسم الجديد بأقمشة طبيعية مريحة وقصات تناسب جميع الأذواق.',
+        preview_price: '299 درهم',
+        preview_old_price: '450 درهم',
+        preview_features_json: JSON.stringify([
+          'خامات قطنية وصوفية عالية الجودة',
+          'متوفر بمقاسات متعددة (S - M - L - XL - XXL)',
+          'إمكانية التبديل السريع بكل مرونة',
+        ]),
+        sort_order: 5,
+      },
+    ];
+
+    const insertPort = db.prepare(`
+      INSERT INTO portfolio_items (
+        slug, category_key, title, subtitle, description, image_url,
+        preview_headline, preview_subheadline, preview_price, preview_old_price,
+        preview_features_json, sort_order
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    for (const item of defaultPortfolio) {
+      insertPort.run(
+        item.slug,
+        item.category_key,
+        item.title,
+        item.subtitle,
+        item.description,
+        item.image_url,
+        item.preview_headline,
+        item.preview_subheadline,
+        item.preview_price,
+        item.preview_old_price,
+        item.preview_features_json,
+        item.sort_order
+      );
+    }
+  }
+}
+
+seedDefaults();
+
+function getSettingsMap() {
+  const rows = db.prepare('SELECT key, value FROM site_settings').all();
+  const map = {};
+  for (const row of rows) {
+    map[row.key] = row.value;
+  }
+  return map;
+}
+
+module.exports = {
+  db,
+  getSettingsMap,
+};

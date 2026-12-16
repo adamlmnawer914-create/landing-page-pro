@@ -1,0 +1,21 @@
+{
+  "name": "ecom-speed-pro",
+  "version": "1.0.0",
+  "description": "ECOM SPEED PRO - Professional Arabic RTL Landing Pages Agency Platform & Admin Dashboard",
+  "main": "server.js",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
+  }
+}

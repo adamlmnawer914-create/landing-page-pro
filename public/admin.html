@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | ECOM SPEED PRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css?v=3" />
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/assets/images/logo-ecom-speed-pro.webp" alt="ECOM SPEED PRO" class="admin-login-logo" width="76" height="76" />
+        <strong>ECOM SPEED PRO</strong>
+        <span>لوحة الإدارة الآمنة</span>
+      </div>
+      <form id="admin-login-form" class="login-form">
+        <div class="field">
+          <label for="login-username">اسم المستخدم</label>
+          <input type="text" id="login-username" required autocomplete="username" placeholder="admin" />
+        </div>
+        <div class="field">
+          <label for="login-password">كلمة المرور</label>
+          <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div id="login-error" class="alert error" hidden></div>
+        <button type="submit" class="btn btn-gold full-btn" id="login-submit-btn">تسجيل الدخول</button>
+      </form>
+      <a href="/" class="back-site-link">← العودة إلى الموقع الرئيسي</a>
+    </div>
+  </section>
+
+  <!-- DASHBOARD APP -->
+  <div id="admin-app" class="admin-app" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo-badge">
+          <img src="/assets/images/logo-ecom-speed-pro.webp" alt="ECOM SPEED PRO" width="42" height="42" />
+          <div>
+            <strong>ECOM SPEED PRO</strong>
+            <small>إدارة الوكالة</small>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-tab active" data-tab="orders">📦 الطلبات والمدفوعات</button>
+        <button type="button" class="nav-tab" data-tab="video">🎬 الفيديو التعريفي</button>
+        <button type="button" class="nav-tab" data-tab="portfolio">🖼️ معرض الأعمال</button>
+        <button type="button" class="nav-tab" data-tab="testimonials">⭐ آراء العملاء</button>
+        <button type="button" class="nav-tab" data-tab="settings">⚙️ محتوى الموقع والدفع</button>
+        <button type="button" class="nav-tab" data-tab="security">🔒 الأمان وكلمة المرور</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" class="btn btn-outline btn-sm">معاينة الموقع ↗</a>
+        <button type="button" id="logout-btn" class="btn btn-danger btn-sm">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="page-title">إدارة الطلبات</h1>
+          <span id="admin-user-badge" class="user-pill">admin</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="notif-wrap">
+            <button type="button" id="notif-toggle-btn" class="notif-btn" aria-label="الإشعارات">
+              <span>🔔</span>
+              <span id="notif-count" class="notif-badge" hidden>0</span>
+            </button>
+            <div id="notif-dropdown" class="notif-dropdown" hidden>
+              <div class="notif-head">
+                <strong>الإشعارات الأخيرة</strong>
+                <button type="button" id="mark-notifs-read" class="text-btn">تحديد الكل كمقروء</button>
+              </div>
+              <div id="notif-list" class="notif-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- TAB: ORDERS -->
+        <section id="tab-orders" class="tab-panel active">
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <div class="panel-card">
+            <div class="toolbar">
+              <div class="status-chips" id="status-filter-chips">
+                <button type="button" class="chip active" data-status="">الكل</button>
+                <button type="button" class="chip" data-status="NEW">جديد (NEW)</button>
+                <button type="button" class="chip" data-status="PAYMENT_REVIEW">مراجعة الدفع</button>
+                <button type="button" class="chip" data-status="PAID">مدفوع</button>
+                <button type="button" class="chip" data-status="IN_PROGRESS">قيد التنفيذ</button>
+                <button type="button" class="chip" data-status="COMPLETED">مكتمل</button>
+              </div>
+              <div class="search-box">
+                <input type="search" id="orders-search" placeholder="بحث برمز الطلب، اسم العميل، المتجر، الهاتف..." />
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>رمز الطلب</th>
+                    <th>العميل والنشاط</th>
+                    <th>المجال والمنتج</th>
+                    <th>سعر العرض</th>
+                    <th>الملفات</th>
+                    <th>الحالة</th>
+                    <th>التاريخ</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: VIDEO -->
+        <section id="tab-video" class="tab-panel" hidden>
+          <div class="two-col-admin">
+            <div class="panel-card">
+              <h3>استبدال الفيديو التعريفي (9:16)</h3>
+              <p class="muted">ارفع ملف فيديو MP4 أو WebM بنسبة 9:16 ليظهر داخل إطار الهاتف في الموقع.</p>
+              <form id="video-upload-form" class="stack-form">
+                <div class="field">
+                  <label for="admin-video-file">ملف الفيديو (MP4 / WebM)</label>
+                  <input type="file" id="admin-video-file" accept="video/mp4,video/webm" required />
+                </div>
+                <button type="submit" class="btn btn-gold">رفع وتفعيل الفيديو</button>
+              </form>
+              <hr class="divider" />
+              <h3>تحديث الصورة المصغرة (Thumbnail)</h3>
+              <form id="poster-upload-form" class="stack-form">
+                <div class="field">
+                  <label for="admin-poster-file">صورة مصغرة للفيديو (JPG / PNG / WebP)</label>
+                  <input type="file" id="admin-poster-file" accept="image/jpeg,image/png,image/webp" required />
+                </div>
+                <button type="submit" class="btn btn-outline">تحديث الصورة المصغرة</button>
+              </form>
+              <div id="video-feedback" class="alert" hidden></div>
+            </div>
+
+            <div class="panel-card">
+              <h3>نصوص قسم الفيديو ومعاينته</h3>
+              <form id="video-copy-form" class="stack-form">
+                <div class="field">
+                  <label for="cfg-video-title">عنوان القسم</label>
+                  <input type="text" id="cfg-video-title" />
+                </div>
+                <div class="field">
+                  <label for="cfg-video-desc">الوصف</label>
+                  <textarea id="cfg-video-desc" rows="3"></textarea>
+                </div>
+                <div class="field">
+                  <label for="cfg-video-bullets">النقاط التوضيحية (كل نقطة في سطر)</label>
+                  <textarea id="cfg-video-bullets" rows="5"></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold">حفظ نصوص الفيديو</button>
+              </form>
+              <div class="admin-video-preview-wrap">
+                <video id="admin-video-preview" controls playsinline style="max-height:360px;border-radius:16px;background:#000;"></video>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PORTFOLIO -->
+        <section id="tab-portfolio" class="tab-panel" hidden>
+          <div class="two-col-admin">
+            <div class="panel-card">
+              <h3 id="port-form-title">إضافة نموذج جديد للمعرض</h3>
+              <form id="portfolio-form" class="stack-form">
+                <input type="hidden" id="port-id" />
+                <div class="field">
+                  <label for="port-title">اسم النموذج</label>
+                  <input type="text" id="port-title" required placeholder="مثال: صفحة الإلكترونيات" />
+                </div>
+                <div class="field">
+                  <label for="port-category">الفئة</label>
+                  <select id="port-category">
+                    <option value="electronics">الإلكترونيات</option>
+                    <option value="kitchenware">الأواني المنزلية</option>
+                    <option value="cars">السيارات</option>
+                    <option value="furniture">الأثاث</option>
+                    <option value="fashion">الأزياء والملابس</option>
+                    <option value="other">مجال آخر</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="port-subtitle">العنوان الفرعي</label>
+                  <input type="text" id="port-subtitle" placeholder="وصف قصير للنموذج" />
+                </div>
+                <div class="field">
+                  <label for="port-desc">الوصف الكامل</label>
+                  <textarea id="port-desc" rows="2"></textarea>
+                </div>
+                <div class="field">
+                  <label for="port-preview-headline">عنوان صفحة الهبوط في المعاينة</label>
+                  <input type="text" id="port-preview-headline" />
+                </div>
+                <div class="row-2">
+                  <div class="field">
+                    <label for="port-price">السعر المعروض</label>
+                    <input type="text" id="port-price" placeholder="349 درهم" />
+                  </div>
+                  <div class="field">
+                    <label for="port-old-price">السعر القديم</label>
+                    <input type="text" id="port-old-price" placeholder="599 درهم" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="port-features">مميزات المعاينة (كل ميزة في سطر)</label>
+                  <textarea id="port-features" rows="3"></textarea>
+                </div>
+                <div class="row-2">
+                  <div class="field">
+                    <label for="port-order">الترتيب</label>
+                    <input type="number" id="port-order" value="10" />
+                  </div>
+                  <div class="field">
+                    <label for="port-active">الحالة</label>
+                    <select id="port-active">
+                      <option value="1">منشور في الموقع</option>
+                      <option value="0">مخفي</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="port-image">صورة النموذج</label>
+                  <input type="file" id="port-image" accept="image/jpeg,image/png,image/webp" />
+                </div>
+                <div id="port-feedback" class="alert" hidden></div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-gold">حفظ النموذج</button>
+                  <button type="button" id="port-reset-btn" class="btn btn-outline">إلغاء التعديل</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h3>النماذج الحالية في المعرض</h3>
+              <div id="admin-portfolio-list" class="cards-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: TESTIMONIALS -->
+        <section id="tab-testimonials" class="tab-panel" hidden>
+          <div class="two-col-admin">
+            <div class="panel-card">
+              <h3 id="testi-form-title">إضافة تقييم عميل حقيقي</h3>
+              <p class="muted">تنبيه: يُمنع نشر تقييمات أو أسماء وهمية. أضف فقط آراء العملاء الفعليين بعد تسليم مشاريعهم.</p>
+              <form id="testimonial-form" class="stack-form">
+                <input type="hidden" id="testi-id" />
+                <div class="field">
+                  <label for="testi-name">اسم العميل الحقيقي <span class="req">*</span></label>
+                  <input type="text" id="testi-name" required placeholder="الاسم الكامل للعميل" />
+                </div>
+                <div class="field">
+                  <label for="testi-role">اسم المتجر / النشاط التجاري</label>
+                  <input type="text" id="testi-role" placeholder="مثال: صاحب متجر كذا" />
+                </div>
+                <div class="row-2">
+                  <div class="field">
+                    <label for="testi-rating">التقييم</label>
+                    <select id="testi-rating">
+                      <option value="5">5 نجوم ★★★★★</option>
+                      <option value="4">4 نجوم ★★★★</option>
+                      <option value="3">3 نجوم ★★★</option>
+                      <option value="2">نجمتان ★★</option>
+                      <option value="1">نجمة واحدة ★</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="testi-published">حالة النشر</label>
+                    <select id="testi-published">
+                      <option value="1">منشور في الموقع</option>
+                      <option value="0">مسودة (مخفي)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="testi-quote">نص التقييم <span class="req">*</span></label>
+                  <textarea id="testi-quote" rows="4" required placeholder="رأي العميل الحقيقي حول الخدمة..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="testi-avatar">صورة العميل (اختياري)</label>
+                  <input type="file" id="testi-avatar" accept="image/jpeg,image/png,image/webp" />
+                </div>
+                <div id="testi-feedback" class="alert" hidden></div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-gold">حفظ التقييم</button>
+                  <button type="button" id="testi-reset-btn" class="btn btn-outline">إلغاء</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h3>التقييمات المسجلة</h3>
+              <div id="admin-testimonials-list" class="cards-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: SETTINGS -->
+        <section id="tab-settings" class="tab-panel" hidden>
+          <form id="site-settings-form" class="panel-card stack-form">
+            <h3>إعدادات الدفع البنكي (خدمة الوكالة)</h3>
+            <div class="row-2">
+              <div class="field">
+                <label for="set-bank_name">اسم البنك</label>
+                <input type="text" id="set-bank_name" name="bank_name" />
+              </div>
+              <div class="field">
+                <label for="set-bank_holder">اسم صاحب الحساب المستفيد</label>
+                <input type="text" id="set-bank_holder" name="bank_holder" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="set-bank_rib">رقم الحساب (RIB)</label>
+                <input type="text" id="set-bank_rib" name="bank_rib" dir="ltr" />
+              </div>
+              <div class="field">
+                <label for="set-package_price_mad">السعر الرسمي للخدمة (درهم مغربي)</label>
+                <input type="number" id="set-package_price_mad" name="package_price_mad" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="set-bank_instructions">تعليمات التحويل البنكي</label>
+              <textarea id="set-bank_instructions" name="bank_instructions" rows="2"></textarea>
+            </div>
+
+            <hr class="divider" />
+            <h3>محتوى القسم الرئيسي (Hero) والباقة والتواصل</h3>
+            <div class="row-2">
+              <div class="field">
+                <label for="set-hero_badge">شارة الترحيب العليا</label>
+                <input type="text" id="set-hero_badge" name="hero_badge" />
+              </div>
+              <div class="field">
+                <label for="set-hero_brand">اسم المنصة في الهيرو</label>
+                <input type="text" id="set-hero_brand" name="hero_brand" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="set-hero_title">العنوان الرئيسي</label>
+              <input type="text" id="set-hero_title" name="hero_title" />
+            </div>
+            <div class="field">
+              <label for="set-hero_subtitle">النص التعريفي تحت العنوان</label>
+              <textarea id="set-hero_subtitle" name="hero_subtitle" rows="2"></textarea>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="set-package_banner_text">نص الشريط الذهبي أسفل مميزات BUSINESS</label>
+                <input type="text" id="set-package_banner_text" name="package_banner_text" />
+              </div>
+              <div class="field">
+                <label for="set-footer_tagline">شعار الفوتر</label>
+                <input type="text" id="set-footer_tagline" name="footer_tagline" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="set-agency_whatsapp">رقم WhatsApp الوكالة</label>
+                <input type="text" id="set-agency_whatsapp" name="agency_whatsapp" dir="ltr" />
+              </div>
+              <div class="field">
+                <label for="set-working_hours">ساعات العمل</label>
+                <input type="text" id="set-working_hours" name="working_hours" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="set-facebook_url">رابط صفحة Facebook</label>
+                <input type="url" id="set-facebook_url" name="facebook_url" dir="ltr" />
+              </div>
+              <div class="field">
+                <label for="set-instagram_url">رابط حساب Instagram</label>
+                <input type="url" id="set-instagram_url" name="instagram_url" dir="ltr" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="set-youtube_url">رابط قناة YouTube</label>
+              <input type="url" id="set-youtube_url" name="youtube_url" dir="ltr" />
+            </div>
+
+            <hr class="divider" />
+            <h3>الأسئلة الشائعة (JSON أو محرر مبسط)</h3>
+            <div id="faq-editor-list" class="cards-stack"></div>
+            <button type="button" id="add-faq-row-btn" class="btn btn-outline btn-sm" style="align-self:flex-start;">+ إضافة سؤال جديد</button>
+
+            <div id="settings-feedback" class="alert" hidden></div>
+            <button type="submit" class="btn btn-gold" style="align-self:flex-start;">حفظ جميع إعدادات الموقع</button>
+          </form>
+        </section>
+
+        <!-- TAB: SECURITY -->
+        <section id="tab-security" class="tab-panel" hidden>
+          <div class="panel-card" style="max-width:520px;">
+            <h3>تغيير كلمة مرور لوحة الإدارة</h3>
+            <form id="change-password-form" class="stack-form">
+              <div class="field">
+                <label for="cur-pass">كلمة المرور الحالية</label>
+                <input type="password" id="cur-pass" required />
+              </div>
+              <div class="field">
+                <label for="new-pass">كلمة المرور الجديدة (8 أحرف على الأقل)</label>
+                <input type="password" id="new-pass" required minlength="8" />
+              </div>
+              <div id="pass-feedback" class="alert" hidden></div>
+              <button type="submit" class="btn btn-gold">تحديث كلمة المرور</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ORDER DETAIL MODAL -->
+  <div id="order-detail-modal" class="admin-modal-backdrop" hidden>
+    <div class="admin-modal">
+      <button type="button" class="admin-modal-close" id="close-order-detail">×</button>
+      <div id="order-detail-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js?v=3" defer></script>
+</body>
+</html>
