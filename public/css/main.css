@@ -1005,7 +1005,7 @@ html.anim-ready [data-reveal].is-visible {
   height: 4px;
 }
 
-/* 3. BUSINESS PACKAGE FEATURES SECTION (Ivory Canvas + Custom 3D Luxury Image Integrated) */
+/* 3. BUSINESS PACKAGE FEATURES SECTION (Single Unified Showcase Image) */
 .features-section {
   background: var(--ivory);
   padding: 4.2rem 0;
@@ -1016,146 +1016,24 @@ html.anim-ready [data-reveal].is-visible {
   border-radius: var(--radius-xl);
   border: 1.5px solid rgba(199, 165, 104, 0.45);
   box-shadow: var(--shadow-elevated);
-  padding: 2.6rem;
+  padding: 2.4rem;
 }
 
-.features-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  align-items: center;
-  gap: 2.3rem;
-}
-
-.business-features-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.82rem;
-}
-
-.business-features-list li {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--charcoal);
-  padding: 0.75rem 1.05rem;
-  border-radius: 14px;
-  background: var(--mint-soft);
-  border: 1px solid rgba(18, 60, 50, 0.1);
-  transition: transform var(--transition), border-color var(--transition);
-}
-
-.business-features-list li:hover {
-  transform: translateX(-4px);
-  border-color: var(--champagne);
-}
-
-.feat-check {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--forest);
-  color: var(--mint);
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-  font-size: 0.9rem;
-  flex-shrink: 0;
-  border: 1.5px solid var(--champagne);
-}
-
-.champagne-guarantee-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 1rem 1.35rem;
-  border-radius: 16px;
-  background: var(--champagne-grad);
-  color: var(--charcoal);
-  box-shadow: 0 12px 26px rgba(199, 165, 104, 0.28);
-}
-
-.champagne-guarantee-bar .bolt-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.35);
-  display: grid;
-  place-items: center;
-  font-size: 1.2rem;
-  flex-shrink: 0;
-}
-
-.champagne-guarantee-bar p {
-  margin: 0;
-  font-weight: 800;
-  font-size: 0.98rem;
-  line-height: 1.5;
-}
-
-.business-3d-frame {
-  position: relative;
+.business-unified-showcase {
+  width: 100%;
+  margin-inline: auto;
   border-radius: 22px;
+  border: 1.5px solid rgba(18, 60, 50, 0.14);
+  box-shadow: 0 18px 44px rgba(18, 60, 50, 0.12), 0 4px 12px rgba(199, 165, 104, 0.16);
+  background: var(--ivory);
   overflow: hidden;
-  border: 1.5px solid rgba(199, 165, 104, 0.5);
-  box-shadow: 0 18px 42px rgba(18, 60, 50, 0.14);
 }
 
-.business-3d-frame > img {
+.business-unified-showcase img {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
-}
-
-.b3d-brand-overlay {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.38rem 0.85rem;
-  border-radius: 14px;
-  background: rgba(250, 251, 248, 0.94);
-  border: 1px solid rgba(18, 60, 50, 0.12);
-  box-shadow: 0 6px 18px rgba(18, 60, 50, 0.12);
-}
-
-.b3d-brand-overlay img {
-  width: 36px;
-  height: 36px;
   object-fit: contain;
-}
-
-.b3d-brand-overlay strong {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--forest);
-  line-height: 1.1;
-}
-
-.b3d-brand-overlay small {
-  display: block;
-  font-size: 0.68rem;
-  color: var(--champagne);
-  font-weight: 800;
-}
-
-.b3d-red-seal {
-  position: absolute;
-  bottom: 14px;
-  left: 14px;
-  padding: 0.3rem 0.9rem;
-  border-radius: var(--radius-pill);
-  background: var(--red-grad);
-  color: var(--white);
-  font-size: 0.78rem;
-  font-weight: 800;
-  box-shadow: var(--shadow-red);
 }
 
 /* 4. PORTFOLIO SHOWCASE SECTION (Rich Mint-Green Band) */
