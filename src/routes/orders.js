@@ -292,13 +292,14 @@ router.post(
         return res.status(404).json({ error: 'لم يتم العثور على الطلب المطلوب.' });
       }
 
-      // Require matching last 6 digits of client WhatsApp to prevent unauthorized proof uploads
-      if (whatsapp) {
-        const orderDigits = order.whatsapp.replace(/\D/g, '');
-        const inputDigits = whatsapp.replace(/\D/g, '');
-        if (!orderDigits.endsWith(inputDigits.slice(-6)) && orderDigits !== inputDigits) {
-          return res.status(403).json({ error: 'رقم WhatsApp لا يطابق هذا الطلب.' });
-        }
+      // Require the caller's WhatsApp so an order code alone cannot authorize a proof upload.
+      const orderDigits = order.whatsapp.replace(/\D/g, '');
+      const inputDigits = whatsapp.replace(/\D/g, '');
+      if (inputDigits.length < 6) {
+        return res.status(400).json({ error: 'يرجى إدخال رقم WhatsApp المرتبط بالطلب.' });
+      }
+      if (!orderDigits.endsWith(inputDigits.slice(-6)) && orderDigits !== inputDigits) {
+        return res.status(403).json({ error: 'رقم WhatsApp لا يطابق هذا الطلب.' });
       }
 
       if (!req.file) {

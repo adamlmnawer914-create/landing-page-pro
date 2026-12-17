@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/main.css?v=5" />
+  <link rel="stylesheet" href="/css/custom-business.css?v=4" />
 </head>
 <body>
   <!-- HEADER (Luxury Ivory Bar with Champagne Accent, Official Logo & Red Primary CTA) -->
@@ -31,23 +32,29 @@
 
       <nav class="desktop-nav" aria-label="التنقل الرئيسي">
         <a href="#hero" class="nav-link active">الرئيسية</a>
-        <a href="#video-explainer" class="nav-link">كيف يعمل</a>
+        <a href="#how-it-works" class="nav-link">كيف يعمل</a>
         <a href="#features" class="nav-link">مميزات الخدمة</a>
         <a href="#portfolio" class="nav-link">أعمالنا</a>
         <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
         <a href="#footer" class="nav-link">تواصل معنا</a>
       </nav>
 
-      <div class="header-actions">
-        <button type="button" class="btn btn-outline-forest btn-sm header-track-btn" id="header-track-btn">
-          <span>تتبع طلبك</span>
-        </button>
-        <a href="#order" class="btn btn-red btn-sm header-cta js-scroll-order">
-          <span>اطلب صفحتك الآن</span>
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-          </svg>
-        </a>
+        <div class="header-actions">
+          <a href="https://wa.me/212762357491" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-sm header-cta" id="header-whatsapp-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+            </svg>
+            <span>التواصل عبر واتساب</span>
+          </a>
+          <button type="button" class="btn btn-outline-forest btn-sm header-track-btn" id="header-track-btn">
+            <span>تتبع طلبك</span>
+          </button>
+          <a href="#order" class="btn btn-red btn-sm header-cta js-scroll-order">
+            <span>اطلب صفحتك الآن</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -58,12 +65,13 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-nav">
         <a href="#hero" class="mobile-nav-link">الرئيسية</a>
-        <a href="#video-explainer" class="mobile-nav-link">كيف يعمل</a>
+        <a href="#how-it-works" class="mobile-nav-link">كيف يعمل</a>
         <a href="#features" class="mobile-nav-link">مميزات الخدمة</a>
         <a href="#portfolio" class="mobile-nav-link">أعمالنا</a>
         <a href="#faq" class="mobile-nav-link">الأسئلة الشائعة</a>
         <a href="#footer" class="mobile-nav-link">تواصل معنا</a>
         <button type="button" class="btn btn-outline-forest mobile-cta" id="mobile-track-btn">تتبع طلبك / رفع الإيصال</button>
+        <a href="https://wa.me/212762357491" target="_blank" rel="noopener noreferrer" class="btn btn-red mobile-cta" id="mobile-whatsapp-btn">التواصل عبر واتساب</a>
         <a href="#order" class="btn btn-red mobile-cta js-scroll-order">اطلب صفحتك الآن</a>
       </nav>
     </div>
@@ -85,14 +93,6 @@
 
       <div class="container hero-grid">
         <div class="hero-copy-col">
-          <div class="hero-badge-row">
-            <span class="status-pill-mint">
-              <span class="pulse-dot-red"></span>
-              <span id="hero-badge">حول فكرتك إلى متجر إلكتروني احترافي</span>
-            </span>
-            <span class="champagne-tag">باقة BUSINESS</span>
-          </div>
-
           <h1 class="hero-title">
             <span class="hero-brand" id="hero-brand">مع منصة ECOM SPEED PRO</span>
             <span class="hero-headline" id="hero-headline">اصنع صفحة هبوط تجارية احترافية لنشاطك التجاري.</span>
@@ -103,118 +103,117 @@
           </p>
 
           <div class="hero-cta-row">
-            <a href="#order" class="btn btn-red btn-lg js-scroll-order">
-              <span id="hero-cta-text">اطلب صفحتك الآن</span>
+            <a href="https://wa.me/212762357491" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-lg" id="hero-whatsapp-btn">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
               </svg>
+              <span>تواصل معنا عبر واتساب</span>
+              <span class="hero-action-arrow" aria-hidden="true">➜</span>
             </a>
             <a href="#video-explainer" class="btn btn-mint-outline btn-lg">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-              <span>شاهد كيف يعمل الموقع</span>
+              <span>شاهد كيف تحوّل صفحة الهبوط زوارك إلى عملاء</span>
+              <span class="hero-play-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
             </a>
           </div>
 
-          <!-- Compact Explainer Stats Bar -->
-          <div class="hero-metrics-strip">
-            <div class="metric-item">
-              <strong dir="ltr">950 DH</strong>
-              <span>سعر الباقة الشاملة</span>
-            </div>
-            <div class="metric-sep" aria-hidden="true"></div>
-            <div class="metric-item">
-              <strong>100%</strong>
-              <span>تجاوب مع الجوال</span>
-            </div>
-            <div class="metric-sep" aria-hidden="true"></div>
-            <div class="metric-item">
-              <strong>WhatsApp</strong>
-              <span>ربط مباشر للطلبات</span>
-            </div>
-          </div>
         </div>
 
         <div class="hero-visual-col">
           <div class="hero-visual-frame">
             <img
-              src="/assets/images/hero-devices.webp?v=4"
-              alt="حاسوب محمول وهاتف ذكي وسماعات فاخرة تعرض صفحة هبوط احترافية من ECOM SPEED PRO"
-              width="1500"
-              height="844"
+              src="/assets/images/hero-reference-art.webp?v=1"
+              alt="مشهد تسويقي أخضر وذهبي لصفحة ECOM SPEED PRO مع حاسوب وهاتف وسماعات ومنصة BUSINESS"
+              width="950"
+              height="635"
               fetchpriority="high"
             />
-            <div class="hero-floating-card top-card">
-              <span class="hf-dot red"></span>
-              <div>
-                <strong>تصميم عالي التحويل</strong>
-                <small>مخصص لرفع مبيعات متجرك</small>
-              </div>
-            </div>
-            <div class="hero-floating-card bottom-card">
-              <span class="hf-dot gold"></span>
-              <div>
-                <strong>نموذج طلب ذكي + شعارك</strong>
-                <small>تسليم احترافي سريع</small>
-              </div>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EXPLAINER MOTION PILLARS BAND (Mint-Green Surface Anchoring Hero) -->
-    <section class="pillars-band">
+    <!-- HOW IT WORKS (Four original stages and icons from the visual reference) -->
+    <section class="pillars-band how-it-works" id="how-it-works" aria-labelledby="how-it-works-title">
       <div class="container">
-        <div class="pillars-grid">
-          <article class="pillar-card" data-reveal>
-            <div class="pillar-head">
-              <div class="pillar-motion-icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" fill="none">
-                  <rect x="4" y="6" width="32" height="24" rx="5" stroke="#123C32" stroke-width="2.2"/>
-                  <path d="M10 14H22M10 20H18" stroke="#C7A568" stroke-width="2.2" stroke-linecap="round"/>
-                  <circle cx="29" cy="19" r="3.5" fill="#D94A4A"/>
-                </svg>
-              </div>
-              <span class="pillar-num">01</span>
+        <div class="how-works-heading" data-reveal>
+          <span class="how-heading-rule" aria-hidden="true"></span>
+          <h2 id="how-it-works-title">كيف يعمل الموقع؟</h2>
+          <span class="how-heading-rule" aria-hidden="true"></span>
+        </div>
+        <p class="how-works-subtitle">خطوات بسيطة للحصول على صفحة هبوط احترافية</p>
+
+        <div class="how-steps-grid">
+          <article class="how-step" data-reveal>
+            <span class="how-step-number">1</span>
+            <div class="how-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M6 20h36L38 10H10L6 20Z" fill="#D4F1E4" stroke="#123C32" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M9 21v17h30V21M6 20c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0" stroke="#123C32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M19 38V27h10v11" stroke="#C7A568" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
             </div>
-            <h3>هيكلة بصرية مقنعة للمشتري</h3>
-            <p>ترتيب احترافي للأقسام والصور والسعر يزيل تردد الزائر ويحفزه على إتمام الطلب فوراً.</p>
-            <div class="pillar-motion-bar"><span style="width:78%"></span></div>
+            <h3>ادخل إلى المنصة بكل ثقة وأمان</h3>
           </article>
 
-          <article class="pillar-card" data-reveal data-delay="90">
-            <div class="pillar-head">
-              <div class="pillar-motion-icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" fill="none">
-                  <rect x="11" y="4" width="18" height="32" rx="4" stroke="#123C32" stroke-width="2.2"/>
-                  <path d="M17 9H23" stroke="#C7A568" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M16 20L19 23L25 16" stroke="#D94A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <span class="pillar-num">02</span>
+          <article class="how-step" data-reveal data-delay="70">
+            <span class="how-step-number">2</span>
+            <div class="how-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M11 5h19l8 8v29H11V5Z" fill="#fff" stroke="#123C32" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M29 5v9h9M16 20h13M16 25h10" stroke="#123C32" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="m27 34 10-10 4 4-10 10-6 2 2-6Z" fill="#D4F1E4" stroke="#C7A568" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
             </div>
-            <h3>أداء سريع وتوافق كامل مع الهاتف</h3>
-            <p>تجربة تصفح خفيفة وسلسة مخصصة لزوار الإعلانات من الهاتف والتابلت والحاسوب.</p>
-            <div class="pillar-motion-bar"><span style="width:92%"></span></div>
+            <h3>املأ معلومات صفحتك</h3>
+            <p>(المنتج، الصور، الوصف...)</p>
           </article>
 
-          <article class="pillar-card" data-reveal data-delay="180">
-            <div class="pillar-head">
-              <div class="pillar-motion-icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" fill="none">
-                  <path d="M6 30L14 21L21 25L33 11" stroke="#123C32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M26 11H33V18" stroke="#C7A568" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="14" cy="21" r="3" fill="#D94A4A"/>
-                </svg>
-              </div>
-              <span class="pillar-num">03</span>
+          <article class="how-step" data-reveal data-delay="140">
+            <span class="how-step-number">3</span>
+            <div class="how-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="5" y="10" width="38" height="28" rx="4" fill="#fff" stroke="#123C32" stroke-width="2.5"/>
+                <path d="M6 18h36" stroke="#123C32" stroke-width="3"/>
+                <path d="M11 29h11M11 34h7" stroke="#C7A568" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="29" y="25" width="9" height="7" rx="1.5" fill="#D4F1E4" stroke="#123C32" stroke-width="2"/>
+              </svg>
             </div>
-            <h3>استلام طلبات زبائنك مباشرة</h3>
-            <p>نموذج طلب متكامل مرتبط برقم WhatsApp لمتجرك مع متابعة ودعم فني مستمر.</p>
-            <div class="pillar-motion-bar"><span style="width:86%"></span></div>
+            <h3>قم بالدفع بأمان</h3>
+            <p>عبر وسائل الدفع المتوفرة</p>
           </article>
+
+          <article class="how-step" data-reveal data-delay="210">
+            <span class="how-step-number">4</span>
+            <div class="how-step-icon how-step-icon-success" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="19" fill="#123C32"/>
+                <path d="m14 24 7 7 14-15" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="24" cy="24" r="22" stroke="#C7A568" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>تبدأ تنفيذ الصفحة وتسليمها لك</h3>
+          </article>
+        </div>
+
+        <div class="how-benefits-strip" aria-label="مميزات الخدمة">
+          <div class="how-benefit">
+            <span>رضاكم هدفنا</span>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27S4 20 4 11a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 9-10 16-10 16Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="how-benefit">
+            <span>خدمة احترافية</span>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 3.8 7.7 8.5 1.2-6.1 6 1.4 8.5-7.6-4-7.6 4 1.4-8.5-6.1-6 8.5-1.2L16 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="how-benefit">
+            <span>دفع آمن 100%</span>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.8 11.5-11 14-6.2-2.5-11-7-11-14V7l11-4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m10 16 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="how-benefit">
+            <span>دعم فني سريع</span>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 18v-3a11 11 0 0 1 22 0v3M5 18h4v8H7a2 2 0 0 1-2-2v-6Zm22 0h-4v8h2a2 2 0 0 0 2-2v-6ZM22 27h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
         </div>
       </div>
     </section>
@@ -301,23 +300,80 @@
       </div>
     </section>
 
-    <!-- 3. BUSINESS PACKAGE FEATURES SECTION (Single Unified Showcase Image) -->
+    <!-- 3. BUSINESS PACKAGE FEATURES SECTION (Redesigned Professional Offer Showcase) -->
     <section class="features-section" id="features">
       <div class="container">
-        <div class="features-shell" data-reveal>
-          <div class="section-center-head">
-            <span class="eyebrow-badge">الباقة الاحترافية المتكاملة</span>
-            <h2>مميزات باقة BUSINESS</h2>
+        <div class="business-offer-card" data-reveal>
+          <div class="business-offer-header">
+            <img src="/assets/images/business-crown.webp" alt="" width="90" height="72" loading="lazy" />
+            <span class="eyebrow-badge">عرض خاص لباقة BUSINESS</span>
+            <h2>استثمر في نجاح متجرك</h2>
           </div>
 
-          <div class="business-unified-showcase">
-            <img
-              src="/assets/images/business-showcase.webp?v=5"
-              alt="عرض متكامل لباقة BUSINESS من ECOM SPEED PRO يشمل السعر 950 درهماً مغربياً والمميزات الخمس والنمو التجاري"
-              width="1706"
-              height="922"
-              loading="lazy"
-            />
+          <div class="business-offer-body">
+            <div class="business-offer-info">
+              <div class="business-pkg-badge">باقة BUSINESS</div>
+              <div class="business-price-row">
+                <span class="current-price" id="offer-current-price">950 درهم</span>
+                <span class="business-price-details">
+                  <del class="old-price" id="offer-old-price">1300 درهم</del>
+                  <span class="discount-pill" id="offer-discount">خصم 27%</span>
+                </span>
+              </div>
+              <span class="business-savings">وفّر 350 درهماً</span>
+              <p class="business-offer-desc">
+                الحل الشامل لبناء صفحة هبوط استثنائية وعالية التحويل مع تصميم مخصص وهوية فاخرة متكاملة.
+              </p>
+              <div class="business-actions">
+                <a href="#order" class="btn btn-red btn-lg js-scroll-order">
+                  <span>اطلب باقة BUSINESS الآن</span>
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="business-perks-list">
+              <h3>ما تحصل عليه في الباقة:</h3>
+              <ul>
+                <li>
+                  <span class="perk-check">✓</span>
+                  <div>
+                    <strong>جميع مميزات الباقة الأساسية</strong>
+                    <small>سرعة فائقة وتجاوب تام مع كافة الأجهزة</small>
+                  </div>
+                </li>
+                <li>
+                  <span class="perk-check">✓</span>
+                  <div>
+                    <strong>تصميم مخصص واحترافي</strong>
+                    <small>هوية بصرية فريدة تعكس قيمة منتجك وتجذب العملاء</small>
+                  </div>
+                </li>
+                <li>
+                  <span class="perk-check">✓</span>
+                  <div>
+                    <strong>أقسام تسويقية إضافية</strong>
+                    <small>أقسام مقنعة ومصممة لرفع نسبة المبيعات وإقناع الزائر</small>
+                  </div>
+                </li>
+                <li>
+                  <span class="perk-check">✓</span>
+                  <div>
+                    <strong>آراء العملاء والأسئلة الشائعة</strong>
+                    <small>بناء الثقة مع الزوار عبر تقييمات حقيقية وإجابات شافية</small>
+                  </div>
+                </li>
+                <li>
+                  <span class="perk-check">✓</span>
+                  <div>
+                    <strong>نموذج طلب متكامل</strong>
+                    <small>مرتبط برقم واتساب الخاص بك مع إعدادات ذكية للطلبات</small>
+                  </div>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -355,45 +411,6 @@
     <!-- 5. PRICING + UNIFIED SINGLE-PAGE ORDER & PAYMENT SECTION -->
     <section class="pricing-order-section" id="order">
       <div class="container">
-        <!-- Pricing Highlight Banner (Forest Green + Champagne Gold + Luxury Red CTA) -->
-        <div class="pricing-hero-card" data-reveal>
-          <div class="pricing-details">
-            <div class="best-offer-seal" id="package-badge">أفضل عرض</div>
-            <div class="pricing-titles">
-              <span class="pkg-label">الباقة <strong id="package-name">BUSINESS</strong></span>
-              <div class="price-display">
-                <strong id="package-price">950</strong>
-                <span class="currency">درهماً مغربياً <small>(DH)</small></span>
-              </div>
-            </div>
-            <ul class="pricing-quick-perks">
-              <li>✓ صفحة هبوط احترافية كاملة</li>
-              <li>✓ جميع مميزات باقة BUSINESS</li>
-              <li>✓ متجاوبة مع الجوال + ربط WhatsApp</li>
-              <li>✓ دعم فني متميز ومتابعة مستمرة</li>
-            </ul>
-            <div class="pricing-actions">
-              <a href="#client-order-form" class="btn btn-red btn-lg js-focus-form">
-                <span>اطلب صفحتك الآن</span>
-              </a>
-              <button type="button" class="btn btn-champagne-outline btn-lg" id="open-track-modal-btn">
-                <span>تتبع طلب / رفع إثبات التحويل</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="pricing-advisor-card">
-            <div class="advisor-badge">مسار منظم خطوة بخطوة</div>
-            <h3>كل ما تحتاجه في نموذج واحد</h3>
-            <p>أكمل بياناتك في النموذج أدناه ليظهر لك رمز الطلب وتفاصيل التحويل البنكي فوراً دون أي تعقيد.</p>
-            <div class="process-steps-mini">
-              <div><span>1</span> أدخل معلوماتك وهوية نشاطك التجاري</div>
-              <div><span>2</span> اختر المجال لتتكيف حقول المنتج تلقائياً</div>
-              <div><span>3</span> استلم بيانات التحويل وارفع الإيصال</div>
-            </div>
-          </div>
-        </div>
-
         <!-- Unified Single-Page Client Order Form -->
         <div class="ivory-elevated-card order-form-wrapper" id="order-form-container" data-reveal data-delay="90">
           <div class="order-form-header">
@@ -581,7 +598,7 @@
               </button>
               <p class="security-note">
                 <span aria-hidden="true">🔒</span>
-                معلوماتك وشعار نشاطك وصور منتجاتك آمنة ومحمية بشكل كامل — السعر الرسمي للخدمة 950 درهماً مغربياً
+                معلوماتك وشعار نشاطك وصور منتجاتك آمنة ومحمية بشكل كامل — السعر الرسمي للخدمة <span id="security-package-price">950 درهماً مغربياً</span>
               </p>
             </div>
           </form>
@@ -622,7 +639,7 @@
                 </div>
                 <div class="bank-row">
                   <span>المبلغ المطلوب:</span>
-                  <strong class="gold-amount">950 درهماً مغربياً</strong>
+                  <strong class="gold-amount" id="bank-package-price">950 درهماً مغربياً</strong>
                 </div>
                 <p class="bank-note" id="bank-instructions-display"></p>
               </div>
@@ -763,7 +780,7 @@
             <ul id="modal-lp-features" class="sim-features"></ul>
           </div>
           <button type="button" class="btn btn-red btn-lg modal-order-btn" id="modal-order-similar-btn">
-            اطلب صفحة مشابهة لهذا النشاط (950 درهم)
+            اطلب صفحة مشابهة لهذا النشاط (<span id="modal-package-price">950 درهم</span>)
           </button>
         </div>
       </div>

@@ -170,9 +170,8 @@
 
   function hydrateSiteContent(data) {
     const s = data.settings || {};
-    setText('hero-badge', s.hero_badge);
     setText('hero-brand', s.hero_brand);
-    setText('hero-headline', s.hero_title);
+    setHeroHeadline(s.hero_title);
     setText('hero-subtitle', s.hero_subtitle);
     setText('hero-cta-text', s.hero_cta);
 
@@ -206,6 +205,12 @@
     setText('package-price', s.package_price_mad);
     setText('package-badge', s.package_badge);
     setText('package-banner-text', s.package_banner_text);
+    if (s.package_price_mad) {
+      setText('offer-current-price', `${s.package_price_mad} درهماً`);
+      setText('security-package-price', `${s.package_price_mad} درهماً مغربياً`);
+      setText('bank-package-price', `${s.package_price_mad} درهماً مغربياً`);
+      setText('modal-package-price', `${s.package_price_mad} درهم`);
+    }
 
     setText('bank-name-display', s.bank_name);
     setText('bank-holder-display', s.bank_holder);
@@ -218,6 +223,17 @@
     setText('footer-tagline', s.footer_tagline);
     setText('footer-hours', s.working_hours);
     setText('footer-whatsapp-num', s.agency_whatsapp);
+    const headerWhatsappLinks = [
+      'header-whatsapp-btn',
+      'mobile-whatsapp-btn',
+      'hero-whatsapp-btn',
+    ];
+    for (const id of headerWhatsappLinks) {
+      const link = document.getElementById(id);
+      if (link && s.agency_whatsapp) {
+        link.href = `https://wa.me/${s.agency_whatsapp.replace(/\D/g, '')}`;
+      }
+    }
     const waLink = document.getElementById('footer-whatsapp-link');
     if (waLink && s.agency_whatsapp) {
       const digits = s.agency_whatsapp.replace(/\D/g, '');
@@ -241,6 +257,26 @@
     if (val === undefined || val === null || val === '') return;
     const el = document.getElementById(id);
     if (el) el.textContent = val;
+  }
+
+  function setHeroHeadline(value) {
+    const el = document.getElementById('hero-headline');
+    if (!el || !value) return;
+
+    const text = String(value);
+    const highlight = 'لنشاطك التجاري';
+    const index = text.indexOf(highlight);
+    el.textContent = '';
+    if (index < 0) {
+      el.textContent = text;
+      return;
+    }
+
+    el.append(document.createTextNode(text.slice(0, index)));
+    const accent = document.createElement('span');
+    accent.className = 'hero-headline-accent';
+    accent.textContent = text.slice(index);
+    el.append(accent);
   }
 
   // 9:16 Video Player Controls
