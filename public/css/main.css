@@ -2044,6 +2044,7 @@ html.anim-ready [data-reveal].is-visible {
   padding: 0 1.35rem 1.2rem;
   color: var(--text-body);
   font-size: 0.96rem;
+  white-space: pre-line;
 }
 
 /* 8. FOOTER */

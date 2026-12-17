@@ -19,6 +19,17 @@ test('public site data is returned with portfolio and settings', async (t) => {
   assert.equal(body.settings.package_name, 'الباقة الأساسية');
   assert.equal(body.settings.package_price_mad, 350);
   assert.doesNotMatch(JSON.stringify(body.settings.faqs), /950|BUSINESS|لأول\s*3/i);
+  const productEditFaq = body.settings.faqs.find(
+    (faq) => faq.q === 'هل يمكنني تعديل تفاصيل المنتج أو الصور لاحقاً؟'
+  );
+  assert.equal(
+    productEditFaq?.a,
+    [
+      'بعد الانتهاء من تصميم صفحة الهبوط وتسليمها، لا تشمل الباقة أي تعديلات لاحقة.',
+      'إذا رغبت مستقبلاً في تغيير صورة المنتج أو السعر أو الوصف أو أي تفاصيل أخرى، يمكنك طلب خدمة تعديل مستقلة، ويتم تحديد تكلفتها حسب طبيعة التعديل وحجمه، مع إخبارك بالسعر والحصول على موافقتك قبل البدء في التنفيذ.',
+      'كما يمكنك طلب تصميم صفحة هبوط جديدة وفقاً للأسعار المعتمدة لدينا.',
+    ].join('\n\n')
+  );
 });
 
 test('admin APIs require authentication', async (t) => {

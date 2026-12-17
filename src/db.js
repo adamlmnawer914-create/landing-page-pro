@@ -149,6 +149,13 @@ function seedDefaults() {
     );
   }
 
+  const productEditFaqQuestion = 'هل يمكنني تعديل تفاصيل المنتج أو الصور لاحقاً؟';
+  const productEditFaqAnswer = [
+    'بعد الانتهاء من تصميم صفحة الهبوط وتسليمها، لا تشمل الباقة أي تعديلات لاحقة.',
+    'إذا رغبت مستقبلاً في تغيير صورة المنتج أو السعر أو الوصف أو أي تفاصيل أخرى، يمكنك طلب خدمة تعديل مستقلة، ويتم تحديد تكلفتها حسب طبيعة التعديل وحجمه، مع إخبارك بالسعر والحصول على موافقتك قبل البدء في التنفيذ.',
+    'كما يمكنك طلب تصميم صفحة هبوط جديدة وفقاً للأسعار المعتمدة لدينا.',
+  ].join('\n\n');
+
   const defaultSettings = {
     hero_badge: 'حول فكرتك إلى متجر إلكتروني احترافي',
     hero_brand: 'مع منصة ECOM SPEED PRO',
@@ -202,8 +209,8 @@ function seedDefaults() {
         a: 'نربط نموذج الطلب المتكامل في صفحتك مباشرة برقم WhatsApp الخاص بنشاطك التجاري لتصلك بيانات كل زبون وطلباته فورياً ومنظمة.',
       },
       {
-        q: 'هل يمكنني تعديل تفاصيل المنتج أو الصور لاحقاً؟',
-        a: 'نعم، نقدم دعماً فنياً مستمراً ومتابعة حقيقية لنتائج موقعك لمساعدتك في أي تعديلات أو تحسينات تحتاجها.',
+        q: productEditFaqQuestion,
+        a: productEditFaqAnswer,
       },
     ]),
   };
@@ -273,6 +280,34 @@ function seedDefaults() {
     db.prepare('INSERT OR REPLACE INTO site_settings (key, value) VALUES (?, ?)').run(
       'pricing_offer_revision',
       'basic-350-v1'
+    );
+  }
+
+  const faqAnswerRevision = db
+    .prepare("SELECT value FROM site_settings WHERE key = 'faq_product_edit_policy_revision'")
+    .get();
+  if (!faqAnswerRevision || faqAnswerRevision.value !== 'product-edit-policy-v1') {
+    const storedFaqsSetting = db
+      .prepare("SELECT value FROM site_settings WHERE key = 'faqs_json'")
+      .get();
+    if (storedFaqsSetting) {
+      const storedFaqs = JSON.parse(storedFaqsSetting.value);
+      if (!Array.isArray(storedFaqs)) {
+        throw new TypeError('site_settings.faqs_json must contain a JSON array');
+      }
+
+      const productEditFaq = storedFaqs.find(
+        (faq) => faq && faq.q === productEditFaqQuestion
+      );
+      if (productEditFaq && productEditFaq.a !== productEditFaqAnswer) {
+        productEditFaq.a = productEditFaqAnswer;
+        updateSetting.run(JSON.stringify(storedFaqs), 'faqs_json');
+      }
+    }
+
+    db.prepare('INSERT OR REPLACE INTO site_settings (key, value) VALUES (?, ?)').run(
+      'faq_product_edit_policy_revision',
+      'product-edit-policy-v1'
     );
   }
 
