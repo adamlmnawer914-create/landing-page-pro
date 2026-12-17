@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="635" viewBox="0 0 1200 800" role="img">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#062f25"/>
+      <stop offset=".52" stop-color="#0b6042"/>
+      <stop offset="1" stop-color="#03281f"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#d9b95e" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#d9b95e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffef9"/>
+      <stop offset="1" stop-color="#e7f2eb"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0a7"/>
+      <stop offset=".48" stop-color="#e6bf5e"/>
+      <stop offset="1" stop-color="#b9872d"/>
+    </linearGradient>
+    <linearGradient id="laptop" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f8f2df"/>
+      <stop offset=".5" stop-color="#a8b7ae"/>
+      <stop offset="1" stop-color="#e8e2d0"/>
+    </linearGradient>
+    <linearGradient id="phoneScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#e8f4ec"/>
+    </linearGradient>
+    <filter id="shadow" x="-.25" y="-.25" width="1.5" height="1.6">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#00170f" flood-opacity=".5"/>
+    </filter>
+    <filter id="softShadow" x="-.25" y="-.25" width="1.5" height="1.6">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#00170f" flood-opacity=".32"/>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="162" y="91" width="767" height="344" rx="14"/>
+    </clipPath>
+    <style>
+      .ar { font-family: Tahoma, Arial, sans-serif; direction: rtl; unicode-bidi: plaintext; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#background)"/>
+  <ellipse cx="985" cy="170" rx="330" ry="260" fill="url(#glow)" opacity=".55"/>
+  <ellipse cx="155" cy="390" rx="270" ry="310" fill="url(#glow)" opacity=".2"/>
+  <path d="M0 65C220 150 280 20 470 72S795 120 1200 18" fill="none" stroke="#d4b14f" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M0 480C250 410 360 525 590 468s380-70 610 10" fill="none" stroke="#d9b95e" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M1030 50v152m0 0 90-106m-90 106-58-44" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" opacity=".8"/>
+  <path d="m1102 88 20 8-2-22" fill="none" stroke="#fff0a7" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <circle cx="1040" cy="260" r="4" fill="#fff0a7"/>
+  <circle cx="1105" cy="300" r="3" fill="#fff0a7" opacity=".7"/>
+  <circle cx="96" cy="150" r="3" fill="#fff0a7" opacity=".75"/>
+  <circle cx="1070" cy="405" r="4" fill="#fff0a7" opacity=".65"/>
+
+  <g opacity=".8" fill="none" stroke="#b6d2bd" stroke-width="4">
+    <path d="M74 370c-8-72 8-132 40-181"/>
+    <path d="M92 276c-39-5-57-24-59-54 33 2 54 18 59 54Z" fill="#14744e" stroke="#7ea66c"/>
+    <path d="M110 240c-6-38 7-64 37-77 8 33-4 60-37 77Z" fill="#1b8257" stroke="#b1c978"/>
+    <path d="M83 325c-36 4-60-8-71-36 32-7 56 5 71 36Z" fill="#126c48" stroke="#7ea66c"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="140" y="67" width="815" height="397" rx="27" fill="#111a16" stroke="url(#gold)" stroke-width="7"/>
+    <rect x="162" y="91" width="767" height="344" rx="14" fill="url(#screen)"/>
+    <g clip-path="url(#screenClip)">
+      <rect x="162" y="91" width="767" height="58" fill="#fffdf7"/>
+      <path d="M162 149h767" stroke="#d9c88f" stroke-width="2"/>
+      <circle cx="190" cy="117" r="5" fill="#d2ac4e"/>
+      <circle cx="207" cy="117" r="5" fill="#d2ac4e" opacity=".65"/>
+      <circle cx="224" cy="117" r="5" fill="#d2ac4e" opacity=".38"/>
+      <text class="ar" x="888" y="128" text-anchor="start" font-size="21" font-weight="800" fill="#0b543a">منصتك الاحترافية</text>
+      <text class="ar" x="670" y="128" text-anchor="start" font-size="15" font-weight="700" fill="#345a48">الرئيسية</text>
+      <text class="ar" x="575" y="128" text-anchor="start" font-size="15" font-weight="700" fill="#345a48">خدماتنا</text>
+      <text class="ar" x="480" y="128" text-anchor="start" font-size="15" font-weight="700" fill="#345a48">تواصل معنا</text>
+
+      <rect x="162" y="150" width="767" height="285" fill="url(#screen)"/>
+      <circle cx="350" cy="280" r="102" fill="#d8efe0" opacity=".8"/>
+      <circle cx="350" cy="280" r="72" fill="#fff" stroke="#d4b14f" stroke-width="3"/>
+      <circle cx="350" cy="280" r="48" fill="#0c6444" opacity=".95"/>
+      <path d="M305 306v-30h24v30m8 0v-48h24v48m8 0v-66h24v66" fill="none" stroke="#f5d875" stroke-linecap="round" stroke-width="8"/>
+      <path d="m302 264 40-27 31 8 37-39" fill="none" stroke="#0a6846" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+      <path d="m398 206 13-3-3 14" fill="none" stroke="#0a6846" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+
+      <text class="ar" x="770" y="221" text-anchor="start" font-size="54" font-weight="900" fill="#073e2d">صفحة هبوط</text>
+      <text class="ar" x="770" y="276" text-anchor="start" font-size="37" font-weight="900" fill="#bc8d2b">احترافية لخدمتك</text>
+      <text class="ar" x="770" y="316" text-anchor="start" font-size="21" font-weight="700" fill="#365849">تصميم يحوّل الزوار إلى عملاء</text>
+      <rect x="591" y="342" width="179" height="45" rx="22" fill="url(#gold)" stroke="#fff0a7" stroke-width="2"/>
+      <text class="ar" x="680" y="372" text-anchor="middle" font-size="19" font-weight="900" fill="#113e2d">ابدأ مشروعك</text>
+      <path d="M194 411h702" stroke="#d9c88f" stroke-width="2"/>
+      <circle cx="246" cy="411" r="5" fill="#0b6846"/>
+      <circle cx="266" cy="411" r="5" fill="#d8b456"/>
+      <circle cx="286" cy="411" r="5" fill="#0b6846"/>
+    </g>
+    <path d="M129 465h837l-55 48H181Z" fill="url(#laptop)" stroke="#b99443" stroke-width="3"/>
+    <path d="M183 478h725" stroke="#65766b" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M456 489h184l-17 10H473Z" fill="#8d9c91" opacity=".72"/>
+    <path d="M210 478h56m12 0h56m12 0h56m12 0h56m12 0h56m12 0h56m12 0h56m12 0h56m12 0h56" stroke="#738477" stroke-opacity=".45" stroke-width="2"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="824" y="166" width="221" height="350" rx="34" fill="#101613" stroke="url(#gold)" stroke-width="6"/>
+    <rect x="838" y="183" width="193" height="318" rx="23" fill="url(#phoneScreen)"/>
+    <rect x="897" y="188" width="76" height="15" rx="8" fill="#111a16"/>
+    <text class="ar" x="1013" y="230" text-anchor="start" font-size="15" font-weight="800" fill="#0a573b">منصتك</text>
+    <path d="M850 241h168" stroke="#d7c58d" stroke-width="1.5"/>
+    <text class="ar" x="1010" y="292" text-anchor="start" font-size="27" font-weight="900" fill="#073e2d">صفحة هبوط</text>
+    <text class="ar" x="1010" y="324" text-anchor="start" font-size="22" font-weight="900" fill="#bc8d2b">احترافية</text>
+    <text class="ar" x="1010" y="354" text-anchor="start" font-size="14" font-weight="700" fill="#365849">صمّم صفحتك بثقة</text>
+    <rect x="865" y="371" width="139" height="36" rx="18" fill="url(#gold)"/>
+    <text class="ar" x="934" y="395" text-anchor="middle" font-size="15" font-weight="900" fill="#103d2d">ابدأ الآن</text>
+    <circle cx="934" cy="451" r="25" fill="#d9efe0"/>
+    <path d="M918 457v-12h11v12m5 0v-22h11v22" fill="none" stroke="#0b6846" stroke-linecap="round" stroke-width="4"/>
+    <path d="m918 439 11-8 9 2 9-10" fill="none" stroke="#bd9131" stroke-linecap="round" stroke-width="3"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="35" y="535" width="1130" height="235" rx="27" fill="#062f25" stroke="url(#gold)" stroke-width="4"/>
+    <rect x="45" y="545" width="1110" height="215" rx="20" fill="none" stroke="#f5df99" stroke-opacity=".32" stroke-width="2"/>
+    <text class="ar" x="600" y="590" text-anchor="middle" font-size="38" font-weight="900" fill="#ffe49a">ما نقدمه لك</text>
+    <path d="M110 610h980" stroke="url(#gold)" stroke-opacity=".75" stroke-width="2"/>
+
+    <circle cx="1128" cy="650" r="16" fill="url(#gold)"/>
+    <path d="m1120 650 5 5 10-12" fill="none" stroke="#083a2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <text class="ar" x="1098" y="659" text-anchor="start" font-size="26" font-weight="800" fill="#fffdf2">جميع مميزات الباقة الأساسية</text>
+
+    <circle cx="1128" cy="704" r="16" fill="url(#gold)"/>
+    <path d="m1120 704 5 5 10-12" fill="none" stroke="#083a2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <text class="ar" x="1098" y="713" text-anchor="start" font-size="26" font-weight="800" fill="#fffdf2">تصميم مخصص واحترافي</text>
+
+    <circle cx="1128" cy="750" r="16" fill="url(#gold)"/>
+    <path d="m1120 750 5 5 10-12" fill="none" stroke="#083a2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <text class="ar" x="1098" y="759" text-anchor="start" font-size="26" font-weight="800" fill="#fffdf2">أقسام تسويقية إضافية</text>
+
+    <circle cx="564" cy="650" r="16" fill="url(#gold)"/>
+    <path d="m556 650 5 5 10-12" fill="none" stroke="#083a2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <text class="ar" x="534" y="659" text-anchor="start" font-size="26" font-weight="800" fill="#fffdf2">آراء العملاء والأسئلة الشائعة</text>
+
+    <circle cx="564" cy="704" r="16" fill="url(#gold)"/>
+    <path d="m556 704 5 5 10-12" fill="none" stroke="#083a2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <text class="ar" x="534" y="713" text-anchor="start" font-size="26" font-weight="800" fill="#fffdf2">نموذج طلب متكامل</text>
+  </g>
+</svg>
