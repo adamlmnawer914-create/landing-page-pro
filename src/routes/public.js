@@ -46,7 +46,7 @@ router.get('/site-data', (_req, res) => {
       video_poster_url: settings.video_poster_url,
 
       package_name: settings.package_name,
-      package_price_mad: Number(settings.package_price_mad || 950),
+      package_price_mad: Number(settings.package_price_mad || 350),
       package_badge: settings.package_badge,
       package_banner_text: settings.package_banner_text,
 

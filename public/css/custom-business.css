@@ -924,11 +924,22 @@
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.business-offer-header img {
+.business-offer-crown {
+  display: grid;
   width: 96px;
   height: 78px;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 8px rgba(141, 103, 27, 0.24));
+  margin: 0 auto 0.5rem;
+  place-items: center;
+  border: 1px solid rgba(213, 171, 79, 0.58);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff, #f8f2df);
+  box-shadow: 0 6px 14px rgba(141, 103, 27, 0.16);
+}
+
+.business-offer-crown svg {
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 3px 4px rgba(141, 103, 27, 0.28));
 }
 
 .business-offer-header .eyebrow-badge {
@@ -1086,9 +1097,14 @@
     margin-bottom: 1.35rem;
   }
 
-  .business-offer-header img {
+  .business-offer-crown {
     width: 82px;
     height: 66px;
+  }
+
+  .business-offer-crown svg {
+    width: 46px;
+    height: 46px;
   }
 
   .business-offer-info,

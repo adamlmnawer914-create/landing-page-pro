@@ -16,6 +16,9 @@ test('public site data is returned with portfolio and settings', async (t) => {
   assert.ok(body.settings);
   assert.ok(Array.isArray(body.portfolio));
   assert.ok(Array.isArray(body.testimonials));
+  assert.equal(body.settings.package_name, 'الباقة الأساسية');
+  assert.equal(body.settings.package_price_mad, 350);
+  assert.doesNotMatch(JSON.stringify(body.settings.faqs), /950|BUSINESS|لأول\s*3/i);
 });
 
 test('admin APIs require authentication', async (t) => {

@@ -70,7 +70,7 @@ db.exec(`
     delivery_info TEXT NOT NULL,
     preferred_colors TEXT NOT NULL DEFAULT '',
     notes TEXT NOT NULL DEFAULT '',
-    agency_fee_mad INTEGER NOT NULL DEFAULT 950,
+    agency_fee_mad INTEGER NOT NULL DEFAULT 350,
     admin_notes TEXT NOT NULL DEFAULT '',
     is_read INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -164,18 +164,18 @@ function seedDefaults() {
       'ما المعلومات المطلوبة؟ بيانات منتجك وصوره وإعدادات متجرك',
       'كيف تحصل على صفحتك؟ بعد تأكيد التحويل يبدأ التنفيذ والتسليم سريعاً',
     ]),
-    video_url: '/assets/video/explainer-default.mp4?v=4',
+    video_url: '/assets/video/explainer-default.mp4?v=5',
     video_poster_url: '/assets/images/video-poster.webp?v=4',
 
-    package_name: 'BUSINESS',
-    package_price_mad: '950',
-    package_badge: 'أفضل عرض',
-    package_banner_text: 'التصميم احترافي، دعم فني مستمر ومتابعة حقيقية لنتائج موقعك',
+    package_name: 'الباقة الأساسية',
+    package_price_mad: '350',
+    package_badge: 'الباقة الأساسية',
+    package_banner_text: 'صفحة هبوط واحدة لمنتج واحد، متجاوبة مع الهاتف والحاسوب.',
 
     bank_name: 'التجاري وفا بنك (Attijariwafa Bank)',
     bank_holder: 'ECOM SPEED PRO AGENCY',
     bank_rib: '007 780 0001234567890123 45',
-    bank_instructions: 'يرجى إجراء التحويل البنكي بمبلغ 950 درهماً مغربياً مع كتابة رقم الطلب في خانة المرجع، ثم رفع صورة إثبات التحويل أدناه. لا يبدأ التطوير حتى يتم التحقق من وصول المبلغ فعلياً.',
+    bank_instructions: 'يرجى إجراء التحويل البنكي بمبلغ 350 درهماً مغربياً مع كتابة رقم الطلب في خانة المرجع، ثم رفع صورة إثبات التحويل أدناه. لا يبدأ التطوير حتى يتم التحقق من وصول المبلغ فعلياً.',
 
     agency_whatsapp: '+212 7 62 35 74 91',
     facebook_url: 'https://www.facebook.com/profile.php?id=61595388710709',
@@ -190,12 +190,12 @@ function seedDefaults() {
         a: 'يبدأ فريقنا في التصميم والتطوير فور التحقق من إثبات التحويل البنكي، ويتم تسليم صفحتك الاحترافية جاهزة بالكامل خلال 48 إلى 72 ساعة عمل.',
       },
       {
-        q: 'هل السعر 950 درهماً يشمل التصميم المتجاوب مع الهاتف؟',
-        a: 'نعم، السعر الرسمي لباقة BUSINESS هو 950 درهماً مغربياً ويشمل تصميماً مخصصاً واحترافياً متجاوباً بالكامل مع الهاتف والتابلت والحاسوب.',
+        q: 'ما سعر الباقة الأساسية وما الذي تتضمنه؟',
+        a: 'السعر الحالي 350 درهماً بدلاً من 490 درهماً. تشمل الباقة صفحة هبوط واحدة لمنتج واحد، وتصميماً متجاوباً، وعرض الصور والمميزات والأسعار، وزر طلب عبر WhatsApp، ومعلومات التواصل، والدعم الفني والمتابعة.',
       },
       {
         q: 'ما الفرق بين الدفع لخدمة الوكالة وطريقة الدفع لزبائني؟',
-        a: 'دفع 950 درهماً عبر التحويل البنكي هو مقابل خدمة الوكالة لتصميم وتجهيز صفحتك. أما طريقة الدفع التي تحددها في نموذج الطلب (مثل الدفع عند الاستلام) فهي الطريقة التي سيستخدمها زبائنك عند الشراء من صفحة الهبوط الخاصة بك.',
+        a: 'دفع 350 درهماً عبر التحويل البنكي هو مقابل تنفيذ الباقة الأساسية. أما طريقة الدفع التي تحددها لزبائنك فهي الطريقة التي يستخدمونها عند طلب المنتج من صفحة الهبوط الخاصة بك.',
       },
       {
         q: 'كيف أستقبل طلبات الزبائن بعد إطلاق الصفحة؟',
@@ -211,6 +211,69 @@ function seedDefaults() {
   const insertSetting = db.prepare('INSERT OR IGNORE INTO site_settings (key, value) VALUES (?, ?)');
   for (const [k, v] of Object.entries(defaultSettings)) {
     insertSetting.run(k, v);
+  }
+
+  const updateSetting = db.prepare(
+    "UPDATE site_settings SET value = ?, updated_at = datetime('now') WHERE key = ?"
+  );
+  const pricingRevision = db
+    .prepare("SELECT value FROM site_settings WHERE key = 'pricing_offer_revision'")
+    .get();
+  if (!pricingRevision || pricingRevision.value !== 'basic-350-v1') {
+    const storedPrice = db
+      .prepare("SELECT value FROM site_settings WHERE key = 'package_price_mad'")
+      .get();
+    if (storedPrice && Number(storedPrice.value) === 950) {
+      updateSetting.run('350', 'package_price_mad');
+    }
+
+    const storedPackageName = db
+      .prepare("SELECT value FROM site_settings WHERE key = 'package_name'")
+      .get();
+    if (storedPackageName && storedPackageName.value.toUpperCase() === 'BUSINESS') {
+      updateSetting.run('الباقة الأساسية', 'package_name');
+    }
+
+    const storedVideoUrl = db
+      .prepare("SELECT value FROM site_settings WHERE key = 'video_url'")
+      .get();
+    if (
+      storedVideoUrl &&
+      storedVideoUrl.value === '/assets/video/explainer-default.mp4?v=4'
+    ) {
+      updateSetting.run(defaultSettings.video_url, 'video_url');
+    }
+
+    const replaceLegacyOfferText = db.prepare(`
+      UPDATE site_settings
+      SET value = replace(replace(replace(value, '950', '350'), 'BUSINESS', 'الباقة الأساسية'), 'باقة الباقة الأساسية', 'الباقة الأساسية'),
+          updated_at = datetime('now')
+      WHERE key = ? AND (instr(value, '950') > 0 OR instr(value, 'BUSINESS') > 0)
+    `);
+    replaceLegacyOfferText.run('bank_instructions');
+    replaceLegacyOfferText.run('faqs_json');
+
+    const storedPackageBadge = db
+      .prepare("SELECT value FROM site_settings WHERE key = 'package_badge'")
+      .get();
+    if (storedPackageBadge && storedPackageBadge.value === 'أفضل عرض') {
+      updateSetting.run('الباقة الأساسية', 'package_badge');
+    }
+
+    const storedPackageBanner = db
+      .prepare("SELECT value FROM site_settings WHERE key = 'package_banner_text'")
+      .get();
+    if (
+      storedPackageBanner &&
+      storedPackageBanner.value === 'التصميم احترافي، دعم فني مستمر ومتابعة حقيقية لنتائج موقعك'
+    ) {
+      updateSetting.run(defaultSettings.package_banner_text, 'package_banner_text');
+    }
+
+    db.prepare('INSERT OR REPLACE INTO site_settings (key, value) VALUES (?, ?)').run(
+      'pricing_offer_revision',
+      'basic-350-v1'
+    );
   }
 
   const portfolioCount = db.prepare('SELECT COUNT(*) AS cnt FROM portfolio_items').get().cnt;

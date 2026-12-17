@@ -139,7 +139,7 @@ router.post(
       }
 
       const settings = getSettingsMap();
-      const agencyFeeMad = Number(settings.package_price_mad || 950);
+      const agencyFeeMad = Number(settings.package_price_mad || 350);
 
       let orderCode = generateOrderCode();
       while (db.prepare('SELECT id FROM orders WHERE order_code = ?').get(orderCode)) {
