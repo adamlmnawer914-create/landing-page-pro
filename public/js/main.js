@@ -97,7 +97,6 @@
 
   let siteData = null;
   let portfolioItems = [];
-  let carouselIndex = 0;
   let selectedFiles = [];
   let selectedLogoFile = null;
   let currentOrderCode = null;
@@ -356,21 +355,13 @@
     });
   }
 
-  // Portfolio Carousel & Modal
-  function getVisibleCardsCount() {
-    if (window.innerWidth <= 680) return 1;
-    if (window.innerWidth <= 1024) return 2;
-    return 3;
-  }
-
+  // Portfolio Gallery & Modal
   function renderPortfolio() {
     const track = document.getElementById('portfolio-track');
-    const dotsWrap = document.getElementById('portfolio-dots');
-    if (!track || !dotsWrap) return;
+    if (!track) return;
 
     if (portfolioItems.length === 0) {
       track.innerHTML = '<p style="color:#cbd5e1;text-align:center;width:100%;">لا توجد نماذج منشورة حالياً.</p>';
-      dotsWrap.innerHTML = '';
       return;
     }
 
@@ -380,7 +371,7 @@
       <article class="portfolio-card" data-idx="${idx}" tabindex="0" role="button" aria-label="مشاهدة ${escapeHtml(item.title)}">
         <div class="portfolio-thumb">
           <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-          <span class="portfolio-cat-chip">${escapeHtml(NICHE_LABELS[item.category_key] || item.category_key)}</span>
+          <span class="portfolio-cat-chip" data-category="${escapeHtml(item.category_key)}">${escapeHtml(NICHE_LABELS[item.category_key] || item.category_key)}</span>
         </div>
         <div class="portfolio-body">
           <h3>${escapeHtml(item.title)}</h3>
@@ -402,56 +393,7 @@
         }
       });
     });
-
-    updateCarouselLayout();
   }
-
-  function updateCarouselLayout() {
-    const track = document.getElementById('portfolio-track');
-    const dotsWrap = document.getElementById('portfolio-dots');
-    if (!track || !dotsWrap || portfolioItems.length === 0) return;
-
-    const visible = getVisibleCardsCount();
-    const maxIndex = Math.max(0, portfolioItems.length - visible);
-    if (carouselIndex > maxIndex) carouselIndex = maxIndex;
-
-    const firstCard = track.querySelector('.portfolio-card');
-    if (firstCard) {
-      const gap = 20; // 1.25rem
-      const stepPx = firstCard.getBoundingClientRect().width + gap;
-      // In RTL, flex items flow right-to-left, so positive translateX moves subsequent items into view
-      track.style.transform = `translateX(${carouselIndex * stepPx}px)`;
-    }
-
-    const totalPages = maxIndex + 1;
-    dotsWrap.innerHTML = Array.from({ length: totalPages })
-      .map(
-        (_, i) =>
-          `<button type="button" class="carousel-dot ${i === carouselIndex ? 'active' : ''}" data-dot="${i}" aria-label="شريحة ${i + 1}"></button>`
-      )
-      .join('');
-
-    dotsWrap.querySelectorAll('.carousel-dot').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        carouselIndex = Number(btn.dataset.dot);
-        updateCarouselLayout();
-      });
-    });
-  }
-
-  document.getElementById('portfolio-prev')?.addEventListener('click', () => {
-    const maxIndex = Math.max(0, portfolioItems.length - getVisibleCardsCount());
-    carouselIndex = carouselIndex <= 0 ? maxIndex : carouselIndex - 1;
-    updateCarouselLayout();
-  });
-
-  document.getElementById('portfolio-next')?.addEventListener('click', () => {
-    const maxIndex = Math.max(0, portfolioItems.length - getVisibleCardsCount());
-    carouselIndex = carouselIndex >= maxIndex ? 0 : carouselIndex + 1;
-    updateCarouselLayout();
-  });
-
-  window.addEventListener('resize', updateCarouselLayout);
 
   // Portfolio Modal
   let activeModalItem = null;

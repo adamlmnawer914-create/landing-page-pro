@@ -1044,29 +1044,14 @@ html.anim-ready [data-reveal].is-visible {
   border-bottom: 1px solid rgba(18, 60, 50, 0.08);
 }
 
-.portfolio-carousel-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.portfolio-viewport {
-  overflow: hidden;
-  width: 100%;
-  border-radius: var(--radius-lg);
-  padding-block: 0.4rem;
-}
-
-.portfolio-track {
-  display: flex;
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
 .portfolio-card {
-  flex: 0 0 calc((100% - 2.5rem) / 3);
+  min-width: 0;
   background: var(--ivory);
   border: 1.5px solid rgba(18, 60, 50, 0.12);
   border-radius: var(--radius-lg);
@@ -1086,7 +1071,7 @@ html.anim-ready [data-reveal].is-visible {
 
 .portfolio-thumb {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--forest);
 }
@@ -1113,6 +1098,31 @@ html.anim-ready [data-reveal].is-visible {
   font-size: 0.78rem;
   font-weight: 800;
   box-shadow: 0 4px 12px rgba(217, 74, 74, 0.32);
+}
+
+.portfolio-cat-chip[data-category="electronics"] {
+  background: #1d4ed8;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.32);
+}
+
+.portfolio-cat-chip[data-category="kitchenware"] {
+  background: #a16207;
+  box-shadow: 0 4px 12px rgba(161, 98, 7, 0.32);
+}
+
+.portfolio-cat-chip[data-category="cars"] {
+  background: #475569;
+  box-shadow: 0 4px 12px rgba(71, 85, 105, 0.32);
+}
+
+.portfolio-cat-chip[data-category="furniture"] {
+  background: #15803d;
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.32);
+}
+
+.portfolio-cat-chip[data-category="fashion"] {
+  background: #be185d;
+  box-shadow: 0 4px 12px rgba(190, 24, 93, 0.32);
 }
 
 .portfolio-body {
@@ -1153,56 +1163,6 @@ html.anim-ready [data-reveal].is-visible {
   background: var(--forest);
   color: var(--mint);
   border-color: var(--forest);
-}
-
-.carousel-arrow {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(18, 60, 50, 0.18);
-  background: var(--ivory);
-  color: var(--forest);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  box-shadow: 0 8px 20px rgba(18, 60, 50, 0.12);
-  transition: var(--transition);
-}
-
-.carousel-arrow:hover {
-  background: var(--red);
-  color: var(--white);
-  border-color: var(--red);
-}
-
-.carousel-arrow svg {
-  width: 20px;
-  height: 20px;
-}
-
-.carousel-dots {
-  display: flex;
-  justify-content: center;
-  gap: 0.55rem;
-  margin-top: 1.4rem;
-}
-
-.carousel-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 0;
-  background: rgba(18, 60, 50, 0.25);
-  cursor: pointer;
-  padding: 0;
-  transition: var(--transition);
-}
-
-.carousel-dot.active {
-  width: 28px;
-  border-radius: var(--radius-pill);
-  background: var(--red);
 }
 
 /* 5. PRICING & UNIFIED ORDER FORM */
@@ -2379,8 +2339,8 @@ html.anim-ready [data-reveal].is-visible {
     margin-bottom: 0;
   }
 
-  .portfolio-card {
-    flex: 0 0 calc((100% - 1.25rem) / 2);
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .niche-selector {
@@ -2424,13 +2384,8 @@ html.anim-ready [data-reveal].is-visible {
     padding: 1.45rem 1.15rem;
   }
 
-  .portfolio-card {
-    flex: 0 0 100%;
-  }
-
-  .carousel-arrow {
-    width: 38px;
-    height: 38px;
+  .portfolio-grid {
+    grid-template-columns: 1fr;
   }
 
   .fields-row,
