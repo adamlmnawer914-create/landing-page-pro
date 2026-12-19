@@ -18,6 +18,26 @@
     other: 'مجال آخر',
   };
 
+  const NICHE_FIELD_LABELS = {
+    warranty: 'مدة الضمان',
+    specs: 'أهم المواصفات التقنية',
+    boxContents: 'محتويات العلبة / الملحقات',
+    material: 'المادة / الخامة',
+    piecesCount: 'عدد القطع',
+    compatibility: 'الاستخدام والعناية',
+    carModelYear: 'الموديل / الفئة المتوافقة',
+    serviceType: 'نوع العرض',
+    inspectionNote: 'حالة الفحص أو الضمان',
+    dimensions: 'الأبعاد والمقاسات',
+    materials: 'نوع الخشب والقماش',
+    assembly: 'التركيب والتوصيل',
+    sizes: 'المقاسات المتوفرة',
+    colors: 'الألوان المتاحة',
+    fabric: 'نوع القماش والخامة',
+    targetAudience: 'الفئة المستهدفة',
+    uniqueSellingPoint: 'أقوى ميزة تنافسية',
+  };
+
   let currentStatusFilter = '';
   let currentSearch = '';
   let portfolioCache = [];
@@ -248,7 +268,14 @@
 
     const nicheEntries = Object.entries(o.nicheDetails || {});
     const nicheHtml = nicheEntries.length
-      ? nicheEntries.map(([k, v]) => `<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`).join('')
+      ? nicheEntries
+          .map(([k, v]) => `
+            <div class="detail-field">
+              <span>${escapeHtml(NICHE_FIELD_LABELS[k] || k)}</span>
+              <strong>${escapeHtml(v || '-')}</strong>
+            </div>
+          `)
+          .join('')
       : '<div class="muted">لا توجد حقول إضافية</div>';
 
     const nicheDisplay = o.custom_niche
@@ -257,18 +284,22 @@
 
     const body = document.getElementById('order-detail-body');
     body.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
-        <h2 style="margin:0;">تفاصيل الطلب <span dir="ltr">${escapeHtml(o.order_code)}</span></h2>
+      <div class="order-detail-header">
+        <div>
+          <span class="detail-eyebrow">تفاصيل الطلب</span>
+          <h2>طلب <span dir="ltr">${escapeHtml(o.order_code)}</span></h2>
+          <small>تاريخ الإنشاء: ${escapeHtml(o.created_at || '-')}</small>
+        </div>
         <span class="status-pill st-${escapeHtml(o.status)}">${escapeHtml(STATUS_LABELS[o.status] || o.status)}</span>
       </div>
 
       <div class="detail-section">
         <h4>1. معلومات العميل وهوية النشاط التجاري</h4>
         <div class="detail-kv-grid">
-          <div><strong>الاسم الكامل:</strong> ${escapeHtml(o.full_name)}</div>
-          <div><strong>WhatsApp العميل:</strong> <a href="https://wa.me/${escapeHtml(o.whatsapp.replace(/\D/g, ''))}" target="_blank" dir="ltr">${escapeHtml(o.whatsapp)}</a></div>
-          <div><strong>اسم النشاط التجاري:</strong> ${escapeHtml(o.business_name)}</div>
-          <div><strong>مجال النشاط:</strong> ${escapeHtml(nicheDisplay)}</div>
+          <div class="detail-field"><span>الاسم الكامل</span><strong>${escapeHtml(o.full_name)}</strong></div>
+          <div class="detail-field"><span>WhatsApp العميل</span><strong><a href="https://wa.me/${escapeHtml(o.whatsapp.replace(/\D/g, ''))}" target="_blank" dir="ltr">${escapeHtml(o.whatsapp)}</a></strong></div>
+          <div class="detail-field"><span>اسم النشاط التجاري</span><strong>${escapeHtml(o.business_name)}</strong></div>
+          <div class="detail-field"><span>مجال النشاط</span><strong>${escapeHtml(nicheDisplay)}</strong></div>
         </div>
         ${
           logoFiles.length
@@ -301,15 +332,15 @@
       <div class="detail-section">
         <h4>3. معلومات المنتج وإعدادات صفحة الهبوط</h4>
         <div class="detail-kv-grid">
-          <div><strong>اسم المنتج:</strong> ${escapeHtml(o.product_name)}</div>
-          <div><strong>السعر الأصلي:</strong> ${escapeHtml(o.original_price || '-')} | <strong>سعر العرض:</strong> ${escapeHtml(o.offer_price)}</div>
-          <div><strong>WhatsApp استقبال طلبات الزبائن:</strong> <span dir="ltr">${escapeHtml(o.store_whatsapp)}</span></div>
-          <div><strong>طريقة دفع زبائن العميل:</strong> ${escapeHtml(o.customer_payment_method)}</div>
-          <div><strong>معلومات التوصيل:</strong> ${escapeHtml(o.delivery_info)}</div>
-          <div><strong>الألوان المفضلة:</strong> ${escapeHtml(o.preferred_colors || '-')}</div>
+          <div class="detail-field"><span>اسم المنتج أو الخدمة</span><strong>${escapeHtml(o.product_name)}</strong></div>
+          <div class="detail-field"><span>السعر الأصلي / سعر العرض</span><strong>${escapeHtml(o.original_price || '-')} / ${escapeHtml(o.offer_price)}</strong></div>
+          <div class="detail-field"><span>WhatsApp استقبال طلبات الزبائن</span><strong dir="ltr">${escapeHtml(o.store_whatsapp)}</strong></div>
+          <div class="detail-field"><span>طريقة دفع زبائن العميل</span><strong>${escapeHtml(o.customer_payment_method)}</strong></div>
+          <div class="detail-field"><span>معلومات التوصيل</span><strong>${escapeHtml(o.delivery_info)}</strong></div>
+          <div class="detail-field"><span>الألوان المفضلة</span><strong>${escapeHtml(o.preferred_colors || '-')}</strong></div>
         </div>
-        <p style="margin:0.75rem 0 0;"><strong>الوصف:</strong> ${escapeHtml(o.product_description)}</p>
-        ${o.notes ? `<p style="margin:0.5rem 0 0;"><strong>ملاحظات العميل:</strong> ${escapeHtml(o.notes)}</p>` : ''}
+        <div class="detail-text-block"><span>وصف المنتج والمميزات</span><p>${escapeHtml(o.product_description)}</p></div>
+        ${o.notes ? `<div class="detail-text-block"><span>ملاحظات العميل الإضافية</span><p>${escapeHtml(o.notes)}</p></div>` : ''}
       </div>
 
       <div class="detail-section">

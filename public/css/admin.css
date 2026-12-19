@@ -781,6 +781,25 @@ body {
   transition: 200ms ease;
 }
 
+.nav-tab::before {
+  width: 7px;
+  height: 7px;
+  margin-left: 0.6rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  content: "";
+  flex: 0 0 auto;
+  opacity: 0.72;
+  transition: 180ms ease;
+}
+
+.nav-tab.active::before {
+  background: var(--mint-500);
+  border-color: var(--mint-500);
+  box-shadow: 0 0 0 4px rgba(66, 167, 121, 0.10);
+  opacity: 1;
+}
+
 .nav-tab::after {
   position: absolute;
   right: 0;
@@ -1020,6 +1039,97 @@ body {
 .detail-section {
   background:
     linear-gradient(135deg, rgba(232,245,238,0.75), rgba(255,255,255,0.92));
+}
+
+.order-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(66, 167, 121, 0.15);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 92% 20%, rgba(231, 209, 165, 0.16), transparent 10rem),
+    linear-gradient(135deg, #eff8f3 0%, #fff 100%);
+}
+
+.order-detail-header h2 {
+  margin: 0.15rem 0 0.2rem;
+  color: var(--forest-900);
+  font-size: 1.25rem;
+}
+
+.order-detail-header small,
+.detail-eyebrow {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.detail-eyebrow {
+  color: var(--mint-700);
+}
+
+.detail-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--forest-900);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #e2ece6;
+}
+
+.detail-field {
+  min-width: 0;
+  padding: 0.72rem 0.78rem;
+  border: 1px solid #e2ece6;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.detail-field > span {
+  display: block;
+  margin-bottom: 0.18rem;
+  color: #788a82;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.detail-field > strong {
+  display: block;
+  color: var(--forest-900);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.detail-field a {
+  color: var(--mint-700);
+  text-decoration: none;
+  font-weight: 900;
+}
+
+.detail-text-block {
+  margin-top: 0.75rem;
+  padding: 0.78rem;
+  border-right: 3px solid var(--mint-500);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.detail-text-block > span {
+  color: #788a82;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.detail-text-block p {
+  margin: 0.25rem 0 0;
+  color: var(--forest-900);
+  line-height: 1.75;
+  white-space: pre-wrap;
 }
 
 .admin-modal {
