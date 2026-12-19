@@ -743,8 +743,34 @@ html.anim-ready [data-reveal].is-visible {
 
 /* 2. VIDEO EXPLAINER SECTION (Mint-Green Stage + Ivory Card) */
 .video-section {
-  background: linear-gradient(180deg, var(--mint) 0%, #e7f7ef 100%);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(214, 180, 94, 0.14), transparent 24rem),
+    radial-gradient(circle at 88% 82%, rgba(18, 122, 79, 0.12), transparent 23rem),
+    linear-gradient(180deg, #eaf6ef 0%, #dff1e7 100%);
   padding: 2.5rem 0 4.2rem;
+}
+
+.video-section::before,
+.video-section::after {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(214, 180, 94, 0.28);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.video-section::before {
+  top: -190px;
+  right: -150px;
+}
+
+.video-section::after {
+  bottom: -210px;
+  left: -170px;
 }
 
 .video-panel-grid {
@@ -752,6 +778,12 @@ html.anim-ready [data-reveal].is-visible {
   grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
   gap: 2.5rem;
+  position: relative;
+  border: 1px solid rgba(214, 180, 94, 0.46);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(250, 253, 247, 0.96)),
+    var(--white);
+  box-shadow: 0 28px 70px rgba(18, 60, 50, 0.16);
 }
 
 .section-heading-inline {

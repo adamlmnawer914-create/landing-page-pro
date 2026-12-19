@@ -163,16 +163,16 @@ function seedDefaults() {
     hero_subtitle: 'أداة قوية وسهلة الاستخدام لإنشاء صفحة هبوط مميزة تجذب العملاء وتزيد مبيعاتك.',
     hero_cta: 'اطلب صفحتك الآن',
 
-    video_title: 'شاهد كيف يعمل الموقع ؟',
-    video_description: 'فيديو توضيحي بسيط يشرح لك ما هي خدمة ECOM SPEED PRO، وكيف تطلب صفحتك، وما المعلومات المطلوبة، وكيف تستلم صفحتك جاهزة للعمل.',
+    video_title: 'شاهد كيف تحوّل صفحة الهبوط الزوار إلى عملاء',
+    video_description: 'صفحة هبوط احترافية تعرض منتجك بوضوح، وتبني الثقة، وتحوّل اهتمامات الزوار إلى طلبات مباشرة بكل سهولة.',
     video_bullets_json: JSON.stringify([
-      'ما هي خدمة ECOM SPEED PRO؟ تصميم صفحات هبوط عالية التحويل',
-      'كيف تطلب صفحتك؟ عبر نموذج الطلب الموحد في صفحة واحدة',
-      'ما المعلومات المطلوبة؟ بيانات منتجك وصوره وإعدادات متجرك',
-      'كيف تحصل على صفحتك؟ بعد تأكيد التحويل يبدأ التنفيذ والتسليم سريعاً',
+      'تبدأ الزيارة بصورة منتج واضحة ومعلومات تسويقية مرتبة',
+      'تصل إلى تفاصيل ومزايا وسعر يظهران في موضع واضح',
+      'تنتهي الرحلة بخطوة طلب سهلة وجاهزة عبر WhatsApp أو النموذج',
+      'التصميم متجاوب ويقدم تجربة فاخرة على الهاتف والحاسوب',
     ]),
-    video_url: '/assets/video/explainer-default.mp4?v=5',
-    video_poster_url: '/assets/images/video-poster.webp?v=4',
+    video_url: '/assets/video/explainer-final.mp4?v=6',
+    video_poster_url: '/assets/images/video-poster.webp?v=6',
 
     package_name: 'الباقة الأساسية',
     package_price_mad: '350',
@@ -223,6 +223,20 @@ function seedDefaults() {
   const updateSetting = db.prepare(
     "UPDATE site_settings SET value = ?, updated_at = datetime('now') WHERE key = ?"
   );
+  const landingPageVideoRevision = db
+    .prepare("SELECT value FROM site_settings WHERE key = 'landing_page_video_revision'")
+    .get();
+  if (!landingPageVideoRevision || landingPageVideoRevision.value !== 'landing-page-product-v1') {
+    updateSetting.run(defaultSettings.video_title, 'video_title');
+    updateSetting.run(defaultSettings.video_description, 'video_description');
+    updateSetting.run(defaultSettings.video_bullets_json, 'video_bullets_json');
+    updateSetting.run(defaultSettings.video_url, 'video_url');
+    updateSetting.run(defaultSettings.video_poster_url, 'video_poster_url');
+    db.prepare('INSERT OR REPLACE INTO site_settings (key, value) VALUES (?, ?)').run(
+      'landing_page_video_revision',
+      'landing-page-product-v1'
+    );
+  }
   const pricingRevision = db
     .prepare("SELECT value FROM site_settings WHERE key = 'pricing_offer_revision'")
     .get();
