@@ -179,9 +179,9 @@ function seedDefaults() {
     package_badge: 'الباقة الأساسية',
     package_banner_text: 'صفحة هبوط واحدة لمنتج واحد، متجاوبة مع الهاتف والحاسوب.',
 
-    bank_name: 'التجاري وفا بنك (Attijariwafa Bank)',
+    bank_name: 'كاش بلوس (Cash Plus)',
     bank_holder: 'ECOM SPEED PRO AGENCY',
-    bank_rib: '007 780 0001234567890123 45',
+    bank_rib: '835780030017911325970179',
     bank_instructions: 'يرجى إجراء التحويل البنكي بمبلغ 350 درهماً مغربياً مع كتابة رقم الطلب في خانة المرجع، ثم رفع صورة إثبات التحويل أدناه. لا يبدأ التطوير حتى يتم التحقق من وصول المبلغ فعلياً.',
 
     agency_whatsapp: '+212 7 62 35 74 91',
@@ -235,6 +235,17 @@ function seedDefaults() {
     db.prepare('INSERT OR REPLACE INTO site_settings (key, value) VALUES (?, ?)').run(
       'landing_page_video_revision',
       'landing-page-product-v1'
+    );
+  }
+  const cashPlusRevision = db
+    .prepare("SELECT value FROM site_settings WHERE key = 'cash_plus_bank_revision'")
+    .get();
+  if (!cashPlusRevision || cashPlusRevision.value !== 'cash-plus-v1') {
+    updateSetting.run(defaultSettings.bank_name, 'bank_name');
+    updateSetting.run(defaultSettings.bank_rib, 'bank_rib');
+    db.prepare('INSERT OR REPLACE INTO site_settings (key, value) VALUES (?, ?)').run(
+      'cash_plus_bank_revision',
+      'cash-plus-v1'
     );
   }
   const pricingRevision = db
