@@ -158,7 +158,7 @@
   // Load initial site data
   async function loadSiteData() {
     try {
-      const res = await fetch('/api/public/site-data');
+      const res = await fetch(`/api/public/site-data?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) return;
       siteData = await res.json();
       hydrateSiteContent(siteData);

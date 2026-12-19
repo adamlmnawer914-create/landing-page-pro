@@ -520,6 +520,7 @@ router.put('/settings', requireAdmin, (req, res) => {
     'video_description',
     'video_bullets_json',
     'video_url',
+    'video_poster_url',
     'package_name',
     'package_price_mad',
     'package_badge',
