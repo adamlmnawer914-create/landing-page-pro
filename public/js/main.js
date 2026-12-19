@@ -238,6 +238,11 @@
       const digits = s.agency_whatsapp.replace(/\D/g, '');
       waLink.href = `https://wa.me/${digits}`;
     }
+    const socialWaLink = document.getElementById('social-whatsapp');
+    if (socialWaLink && s.agency_whatsapp) {
+      const digits = s.agency_whatsapp.replace(/\D/g, '');
+      socialWaLink.href = `https://wa.me/${digits}`;
+    }
     const fbLink = document.getElementById('social-facebook');
     if (fbLink && s.facebook_url) fbLink.href = s.facebook_url;
     const igLink = document.getElementById('social-instagram');
