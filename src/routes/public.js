@@ -3,6 +3,19 @@ const { db, getSettingsMap } = require('../db');
 
 const router = express.Router();
 
+const landingPageVideoContent = {
+  title: 'شاهد كيف تحوّل صفحة الهبوط الزوار إلى عملاء',
+  description: 'صفحة هبوط احترافية تعرض منتجك بوضوح، وتبني الثقة، وتحوّل اهتمامات الزوار إلى طلبات مباشرة بكل سهولة.',
+  bullets: [
+    'تبدأ الزيارة بصورة منتج واضحة ومعلومات تسويقية مرتبة',
+    'تصل إلى تفاصيل ومزايا وسعر يظهران في موضع واضح',
+    'تنتهي الرحلة بخطوة طلب سهلة وجاهزة عبر WhatsApp أو النموذج',
+    'التصميم متجاوب ويقدم تجربة فاخرة على الهاتف والحاسوب',
+  ],
+  url: '/assets/video/explainer-final.mp4?v=6',
+  poster: '/assets/images/video-poster.webp?v=6',
+};
+
 // Public payload for landing page hydration
 router.get('/site-data', (_req, res) => {
   const settings = getSettingsMap();
@@ -39,11 +52,11 @@ router.get('/site-data', (_req, res) => {
       hero_subtitle: settings.hero_subtitle,
       hero_cta: settings.hero_cta,
 
-      video_title: settings.video_title,
-      video_description: settings.video_description,
-      video_bullets: safeJsonParse(settings.video_bullets_json, []),
-      video_url: settings.video_url,
-      video_poster_url: settings.video_poster_url,
+      video_title: landingPageVideoContent.title,
+      video_description: landingPageVideoContent.description,
+      video_bullets: landingPageVideoContent.bullets,
+      video_url: landingPageVideoContent.url,
+      video_poster_url: landingPageVideoContent.poster,
 
       package_name: settings.package_name,
       package_price_mad: Number(settings.package_price_mad || 350),
