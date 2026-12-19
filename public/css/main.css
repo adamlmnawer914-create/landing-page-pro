@@ -2044,12 +2044,11 @@ html.anim-ready [data-reveal].is-visible {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 82% 18%, rgba(214, 180, 94, 0.14), transparent 22rem),
-    radial-gradient(circle at 10% 100%, rgba(52, 211, 153, 0.10), transparent 24rem),
-    linear-gradient(135deg, #082e24 0%, #0b3b2e 55%, #06251d 100%);
+    radial-gradient(circle at 82% 18%, rgba(214, 180, 94, 0.12), transparent 17rem),
+    linear-gradient(135deg, #082e24 0%, #0b3b2e 58%, #06251d 100%);
   color: var(--white);
   border-top: 3px solid var(--champagne);
-  padding: 3.4rem 0 2.4rem;
+  padding: 1.5rem 0 1.05rem;
 }
 
 .site-footer::before {
@@ -2080,51 +2079,45 @@ html.anim-ready [data-reveal].is-visible {
   z-index: 1;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr 1.1fr 1fr;
-  gap: 1rem;
+  gap: 1.25rem;
   align-items: start;
-  padding: 1.15rem;
-  border: 1px solid rgba(214, 180, 94, 0.32);
-  border-radius: 26px;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(214, 180, 94, 0.025)),
-    rgba(4, 35, 27, 0.50);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .footer-brand-col,
 .footer-links-col,
 .footer-contact-col,
 .footer-social-col {
-  min-height: 235px;
-  padding: 1.35rem;
-  border: 1px solid rgba(212, 241, 228, 0.10);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.025);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  min-height: 0;
+  padding: 0 1.15rem 0 0;
+  border: 0;
+  border-right: 1px solid rgba(212, 241, 228, 0.12);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .footer-brand-col {
-  border-color: rgba(214, 180, 94, 0.22);
-  background:
-    radial-gradient(circle at 90% 15%, rgba(214, 180, 94, 0.10), transparent 9rem),
-    rgba(255, 255, 255, 0.025);
+  border-right: 0;
+  background: transparent;
 }
 
 .footer-links-col {
-  border-color: rgba(52, 211, 153, 0.12);
+  border-right: 1px solid rgba(212, 241, 228, 0.12);
 }
 
 .footer-contact-col {
-  border-color: rgba(52, 211, 153, 0.18);
-  background:
-    radial-gradient(circle at 100% 100%, rgba(37, 211, 102, 0.08), transparent 10rem),
-    rgba(255, 255, 255, 0.025);
+  border-right: 1px solid rgba(212, 241, 228, 0.12);
+  background: transparent;
 }
 
 .footer-social-col {
-  border-color: rgba(214, 180, 94, 0.18);
+  padding-right: 0;
+  border-right: 0;
 }
 
 .footer-logo-pill {
@@ -2146,13 +2139,7 @@ html.anim-ready [data-reveal].is-visible {
 }
 
 .footer-brand-col::after {
-  position: absolute;
-  right: 0;
-  bottom: -1.3rem;
-  width: 70%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(214, 180, 94, 0.45));
-  content: "";
+  display: none;
 }
 
 .footer-logo-pill img {
@@ -2177,12 +2164,12 @@ html.anim-ready [data-reveal].is-visible {
 }
 
 .footer-tagline {
-  margin: 1.25rem 0 0;
-  padding: 0.8rem 0.95rem;
-  border-right: 3px solid #e9d4aa;
-  border-radius: 10px;
-  background: linear-gradient(90deg, rgba(214, 180, 94, 0.12), transparent);
-  font-size: 1.08rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.92rem;
   font-weight: 900;
   color: #f4df9b;
   letter-spacing: 0.01em;
@@ -2191,9 +2178,9 @@ html.anim-ready [data-reveal].is-visible {
 
 .site-footer h3 {
   position: relative;
-  margin: 0 0 1.05rem;
-  padding-bottom: 0.72rem;
-  font-size: 1.12rem;
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.38rem;
+  font-size: 0.98rem;
   color: #f3dda1;
   font-weight: 900;
   letter-spacing: 0.01em;
@@ -2217,17 +2204,17 @@ html.anim-ready [data-reveal].is-visible {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.34rem;
+  gap: 0.1rem;
 }
 
 .footer-links-col a {
   display: flex;
   align-items: center;
-  min-height: 34px;
-  padding: 0.38rem 0.55rem;
-  border-radius: 9px;
+  min-height: 27px;
+  padding: 0.18rem 0.35rem;
+  border-radius: 6px;
   color: #dcebe4;
-  font-size: 0.95rem;
+  font-size: 0.86rem;
   border-right: 1px solid transparent;
   transition: color var(--transition), transform var(--transition);
 }
@@ -2254,8 +2241,8 @@ html.anim-ready [data-reveal].is-visible {
   align-items: center;
   column-gap: 0.55rem;
   row-gap: 0.18rem;
-  padding: 0.78rem 0.85rem;
-  border-radius: 15px;
+  padding: 0.52rem 0.65rem;
+  border-radius: 11px;
   background:
     linear-gradient(135deg, rgba(37, 211, 102, 0.24), rgba(212, 241, 228, 0.08)),
     rgba(255, 255, 255, 0.025);
@@ -2291,8 +2278,8 @@ html.anim-ready [data-reveal].is-visible {
 }
 
 .working-hours {
-  margin: 0.85rem 0 0;
-  padding: 0.65rem 0.75rem;
+  margin: 0.45rem 0 0;
+  padding: 0.42rem 0.5rem;
   border: 1px solid rgba(214, 180, 94, 0.14);
   border-radius: 11px;
   background: rgba(214, 180, 94, 0.055);
@@ -2303,14 +2290,14 @@ html.anim-ready [data-reveal].is-visible {
 
 .social-icons-row {
   display: flex;
-  gap: 0.62rem;
-  margin-bottom: 1rem;
+  gap: 0.42rem;
+  margin-bottom: 0.45rem;
 }
 
 .social-btn {
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   display: grid;
   place-items: center;
@@ -2373,7 +2360,7 @@ html.anim-ready [data-reveal].is-visible {
   font-size: 0.82rem;
   color: #ead99f;
   opacity: 0.92;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.15rem;
 }
 
 .admin-entry-link:hover {
@@ -2632,14 +2619,22 @@ html.anim-ready [data-reveal].is-visible {
   }
 
   .footer-grid {
-    padding: 0.75rem;
+    padding: 0;
+    gap: 1.25rem;
   }
 
   .footer-brand-col,
   .footer-links-col,
   .footer-contact-col,
   .footer-social-col {
-    padding: 1.1rem;
+    padding: 0 0 0.9rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(212, 241, 228, 0.10);
+  }
+
+  .footer-social-col {
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 
   .social-icons-row {
