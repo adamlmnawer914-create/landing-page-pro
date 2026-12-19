@@ -182,7 +182,7 @@ function seedDefaults() {
     bank_name: 'كاش بلوس (Cash Plus)',
     bank_holder: 'ECOM SPEED PRO AGENCY',
     bank_rib: '835780030017911325970179',
-    bank_instructions: 'يرجى إجراء التحويل البنكي بمبلغ 350 درهماً مغربياً مع كتابة رقم الطلب في خانة المرجع، ثم رفع صورة إثبات التحويل أدناه. لا يبدأ التطوير حتى يتم التحقق من وصول المبلغ فعلياً.',
+    bank_instructions: 'يرجى إجراء التحويل البنكي بمبلغ 350 درهماً مغربياً ، ثم رفع صورة إثبات التحويل أدناه. لا يبدأ التطوير حتى يتم التحقق من وصول المبلغ فعلياً.',
 
     agency_whatsapp: '+212 7 62 35 74 91',
     facebook_url: 'https://www.facebook.com/profile.php?id=61595388710709',
@@ -243,9 +243,20 @@ function seedDefaults() {
   if (!cashPlusRevision || cashPlusRevision.value !== 'cash-plus-v1') {
     updateSetting.run(defaultSettings.bank_name, 'bank_name');
     updateSetting.run(defaultSettings.bank_rib, 'bank_rib');
+    updateSetting.run(defaultSettings.bank_instructions, 'bank_instructions');
     db.prepare('INSERT OR REPLACE INTO site_settings (key, value) VALUES (?, ?)').run(
       'cash_plus_bank_revision',
       'cash-plus-v1'
+    );
+  }
+  const bankInstructionsRevision = db
+    .prepare("SELECT value FROM site_settings WHERE key = 'bank_instructions_revision'")
+    .get();
+  if (!bankInstructionsRevision || bankInstructionsRevision.value !== 'bank-instructions-v2') {
+    updateSetting.run(defaultSettings.bank_instructions, 'bank_instructions');
+    db.prepare('INSERT OR REPLACE INTO site_settings (key, value) VALUES (?, ?)').run(
+      'bank_instructions_revision',
+      'bank-instructions-v2'
     );
   }
   const pricingRevision = db
